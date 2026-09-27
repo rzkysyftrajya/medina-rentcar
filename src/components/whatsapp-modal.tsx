@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, X } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { reportWhatsAppConversion } from "@/lib/utils";
 
 interface WhatsAppModalProps {
   isOpen: boolean;
@@ -24,6 +24,7 @@ export function WhatsAppModal({
 
   const handleConfirm = () => {
     setIsConfirming(true);
+    reportWhatsAppConversion();
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
       message
     )}`;

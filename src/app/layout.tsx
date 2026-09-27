@@ -173,6 +173,18 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'AW-17462980673');
+            function gtag_report_conversion(url) {
+              var callback = function () {
+                if (typeof(url) != 'undefined') {
+                  window.location = url;
+                }
+              };
+              gtag('event', 'conversion', {
+                'send_to': 'AW-17462980673/oujTCMa2sIgdEMHg_4ZB',
+                'event_callback': callback
+              });
+              return false;
+            }
           `}
         </Script>
       </body>
