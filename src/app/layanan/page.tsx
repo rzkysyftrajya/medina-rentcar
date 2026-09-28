@@ -1,85 +1,68 @@
 import { ServicePackages } from "@/components/service-packages";
 import Script from "next/script";
+import Image from "next/image";
 
 const services = [
-  { 
-    id: 'lepasKunci', 
-    name: 'Sewa Lepas Kunci (Self-Drive)',
-    description: 'Nikmati kebebasan menjelajah Medan dengan menyetir sendiri. Pilihan mobil matic atau manual dalam kondisi prima.',
-    price: 'Mulai dari Rp 350.000'
-  },
-  { 
-    id: 'dalamKota', 
-    name: 'Paket Dalam Kota (Dengan Supir)',
-    description: 'Sewa 12 jam termasuk supir profesional dan bahan bakar untuk area Medan. Ideal untuk meeting atau jalan-jalan.',
-    price: 'Mulai dari Rp 450.000'
-  },
-  { 
-    id: 'antarKota', 
-    name: 'Paket Antar Kota',
-    description: 'Layanan antar jemput ke kota-kota tetangga dengan supir berpengalaman untuk kenyamanan perjalanan jauh.',
-    price: 'Hubungi untuk penawaran'
-  },
-  { 
-    id: 'wisataToba', 
-    name: 'Paket Wisata Danau Toba',
-    description: 'Trip 2 Hari 1 Malam ke Parapat, Pulau Samosir, dan Tomok, termasuk akomodasi dan supir/guide.',
-     price: 'Mulai dari Rp 1.500.000'
-  },
-  {
-    id: "sewaBulanan",
-    name: "Sewa Korporat & Bulanan",
-    description: 'Solusi transportasi jangka panjang untuk perusahaan dengan kontrak fleksibel dan layanan perawatan penuh.',
-    price: "Penawaran Khusus",
-  },
-  {
-    id: "weddingCar",
-    name: "Mobil Pernikahan",
-    description: 'Sewa mobil mewah (Alphard, Camry) untuk hari spesial Anda, termasuk dekorasi dan supir profesional.',
-    price: "Mulai dari Rp 1.200.000",
-  },
+  "Self-drive",
+  "Dengan supir",
+  "Wisata & antar kota",
+  "Korporat & bulanan",
+  "Pernikahan & acara",
+  "Bandara & penjemputan",
 ];
 
-const serviceSchema = services.map(service => ({
+const serviceSchema = services.map((service) => ({
   "@context": "https://schema.org",
   "@type": "Service",
-  "serviceType": service.name,
-  "name": service.name,
-  "description": service.description,
+  "serviceType": service,
+  "name": service,
   "provider": {
     "@type": "Organization",
-    "name": "MEDINA RENTCAR MEDAN"
+    "name": "MEDINA RENTCAR MEDAN",
   },
-  ...(service.price.includes('Rp') && {
-    "offers": {
-      "@type": "Offer",
-      "priceCurrency": "IDR",
-      "price": parseFloat(service.price.replace(/[^0-9]/g, ''))
-    }
-  })
 }));
-
 
 export default function LayananPage() {
   return (
     <>
       <Script
-          id="services-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        id="services-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-      <div className="bg-background">
-        <div className="container mx-auto px-6 py-24 sm:py-32">
-          <div className="text-center mb-16 max-w-3xl mx-auto animate-fade-in-up">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">Paket dan Layanan</h1>
-            <p className="text-muted-foreground mt-4">
-              Kami menyediakan berbagai pilihan paket rental untuk memenuhi segala kebutuhan perjalanan Anda di Medan dan sekitarnya, mulai dari sewa harian hingga kontrak bulanan perusahaan.
-            </p>
+
+      <div className="bg-background text-foreground">
+        <section className="section-shell py-16 md:py-24">
+          <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+            <div className="order-2 lg:order-1">
+              <span className="section-label">Layanan kami</span>
+              <h1 className="mt-5 text-4xl font-black tracking-[-0.06em] md:text-6xl">Solusi perjalanan yang disesuaikan dengan kebutuhan Anda.</h1>
+              <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground md:text-lg">
+                Dari perjalanan harian di Medan hingga rute wisata dan kebutuhan acara, kami menata armada dan layanan agar lebih mudah dipilih sesuai tujuan, jumlah penumpang, dan ritme perjalanan.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3 text-sm text-muted-foreground">
+                {services.map((item) => (
+                  <span key={item} className="rounded-full border border-border/80 bg-secondary px-3 py-2">{item}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="order-1 lg:order-2">
+              <div className="surface-panel overflow-hidden p-3 md:p-4">
+                <div className="relative overflow-hidden rounded-[26px]">
+                  <Image src="/layanan/dengan-supir.webp" alt="Layanan dengan supir Medina Rentcar Medan" width={1200} height={900} className="h-auto w-full object-contain" />
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-              <ServicePackages />
+        </section>
+
+        <section className="section-shell pb-16 md:pb-24">
+          <div className="animate-fade-in-up" style={{ animationDelay: "200ms" }}>
+            <ServicePackages />
           </div>
-        </div>
+        </section>
       </div>
     </>
   );

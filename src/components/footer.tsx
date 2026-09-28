@@ -30,7 +30,7 @@ export function Footer() {
           <div className="space-y-4">
             <Link href="/" className="mb-4 inline-block">
               <Image
-                src="/logo.png"
+                src="/logo.webp"
                 alt="Medina Rentcar Logo"
                 width={180}
                 height={60}

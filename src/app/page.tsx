@@ -7,6 +7,9 @@ import { Testimonials } from "@/components/testimonials";
 import { CTASection } from "@/components/cta-section";
 import Script from "next/script";
 import { FaqHighlights } from "@/components/faq-highlights";
+import { HomeBookingGuide, HomePathways } from "@/components/home-pathways";
+import { HomeTravelStories } from "@/components/home-travel-stories";
+import { HomeChauffeurMoments } from "@/components/home-chauffeur-moments";
 
 const webSiteSchema = {
   "@context": "https://schema.org",
@@ -29,8 +32,12 @@ export default function Home() {
       />
       <HeroSection />
       <WhyUs />
+      <HomePathways />
       <FeaturedFleet />
       <ServiceHighlights />
+      <HomeChauffeurMoments />
+      <HomeTravelStories />
+      <HomeBookingGuide />
       <Testimonials />
       <FaqHighlights />
       <CTASection />

@@ -14,7 +14,7 @@ export function HeroSection() {
   const whatsappMessage =
     "Halo Medina Rentcar, saya tertarik untuk menyewa mobil.";
   const heroImage = "/hero-section.webp";
-  const titleBgImage = "/tittle-bg.png";
+  const titleBgImage = "/tittle-bg.webp";
 
   return (
     <section className="bg-background overflow-hidden">

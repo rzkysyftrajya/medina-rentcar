@@ -1,11 +1,10 @@
 "use client";
-import { Award, Gem, Users, MapPin, Instagram } from "lucide-react";
+
+import { ArrowRight, MapPin, ShieldCheck, Users } from "lucide-react";
 import Image from "next/image";
 import Script from "next/script";
-import { TikTokIcon } from "@/components/header";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import { Card } from "@/components/ui/card";
+import { openWhatsApp } from "@/lib/utils";
 import { useImageLightbox } from "@/components/image-lightbox";
 
 const aboutPageSchema = {
@@ -13,7 +12,7 @@ const aboutPageSchema = {
   "@type": "AboutPage",
   name: "Tentang Medina Rentcar",
   description:
-    "Sejarah, visi, dan misi Medina Rentcar sebagai penyedia layanan rental mobil profesional di Medan.",
+    "Profil lokal Medina Rentcar Medan sebagai bagian dari PT VICKY RENTAL NUSANTARA dengan fokus pada mobil sewa untuk perjalanan Medan dan sekitarnya.",
   url: "https://Medinasewamobilmedankulanamu.com/tentang",
   mainEntityOfPage: {
     "@type": "WebPage",
@@ -25,33 +24,29 @@ const officeLocation =
   "Jl. Sempurna Gg. Mawar No.12 dusun II, sambirejo timur, Kec. Medan Tembung, Kabupaten Deli Serdang, Sumatera Utara 20371";
 const mapsEmbedUrl = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.9722494114576!2d98.77453057381395!3d3.5938370502605745!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x303137a8ded38db1%3A0x698e30b68ac357e5!2sPT.VICKY%20RENTAL%20NUSANTARA!5e0!3m2!1sid!2sid!4v1754893376483!5m2!1sid!2sid`;
 
-const coreValues = [
+const values = [
   {
-    icon: <Award className="h-10 w-10 text-primary" />,
-    title: "Armada Terbaik & Terawat",
-    description:
-      "Setiap mobil dalam armada kami adalah model terbaru yang terawat secara rutin untuk menjamin performa dan kenyamanan Anda.",
+    icon: <Users className="h-5 w-5 text-primary" />,
+    title: "Kebutuhan perjalanan yang beragam",
+    description: "Kami merancang layanan untuk kebutuhan keluarga, perjalanan bisnis, wisata, hingga kebutuhan acara khusus di Medan.",
   },
   {
-    icon: <Gem className="h-10 w-10 text-primary" />,
-    title: "Harga Kompetitif & Transparan",
-    description:
-      "Kami menawarkan harga sewa yang jujur dan kompetitif, tanpa biaya tersembunyi. Nilai terbaik untuk perjalanan Anda.",
+    icon: <ShieldCheck className="h-5 w-5 text-primary" />,
+    title: "Standar operasional yang jelas",
+    description: "Dari koordinasi awal hingga serah terima mobil, kami menjaga proses tetap transparan dan mudah dipahami.",
   },
   {
-    icon: <Users className="h-10 w-10 text-primary" />,
-    title: "Pelayanan Profesional",
-    description:
-      "Tim kami, dari customer service hingga supir, adalah para profesional berpengalaman yang siap melayani Anda 24/7.",
+    icon: <MapPin className="h-5 w-5 text-primary" />,
+    title: "Terhubung dengan Medan & sekitarnya",
+    description: "Kantor kami berlokasi di Medan Tembung dan siap melayani kebutuhan di sekitar Medan dan Sumatera Utara.",
   },
 ];
 
 export default function TentangPage() {
   const { openLightbox } = useImageLightbox();
-
-  const heroImage = "/tittle-bg.png";
-  const storyImage1 = "/tentang.png";
-  const storyImage2 = "/medina.png";
+  const heroImage = "/tittle-bg.webp";
+  const storyImage1 = "/tentang.webp";
+  const storyImage2 = "/medina.webp";
 
   return (
     <>
@@ -60,228 +55,95 @@ export default function TentangPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
       />
-      <div className="bg-background text-foreground overflow-hidden">
-        {/* Hero Section */}
-        <section className="relative py-32 md:py-48 flex items-center justify-center text-center bg-card/20">
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent z-10"></div>
-          <Image
-            src={heroImage}
-            data-ai-hint="team professional diverse"
-            alt="tentang Medina Rentcar"
-            layout="fill"
-            objectFit="cover"
-            className="z-0 opacity-20 cursor-pointer"
-            onClick={() => openLightbox(heroImage)}
-          />
-          <div className="container mx-auto px-6 z-20 animate-fade-in-up">
-            <h1 className="text-4xl md:text-6xl font-black uppercase tracking-wider">
-              Tentang MEDINA RENTCAR
-            </h1>
-            <p className="mt-4 text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
-              Lebih dari sekadar rental mobil, kami adalah partner perjalanan
-              Anda di Medan.
-            </p>
-          </div>
-        </section>
 
-        {/* Our Story Section */}
-        <section className="py-20 md:py-32">
-          <div className="container mx-auto px-6">
-            <div className="grid lg:grid-cols-2 gap-12 md:gap-16 items-center">
-              <div
-                className="animate-fade-in-right"
-                style={{ animationDelay: "200ms" }}
-              >
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-primary">
-                  Cerita Kami
-                </h2>
-                <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-                  Berawal dari semangat untuk memberikan pelayanan transportasi
-                  yang tidak hanya aman dan nyaman, tetapi juga profesional dan
-                  terpercaya di kota Medan, Medina Rentcar didirikan. Sebagai
-                  bagian dari PT VICKY RENTAL NUSANTARA, kami mewarisi
-                  pengalaman dan standar layanan yang tinggi.
-                </p>
-                <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-                  Kami percaya bahwa setiap perjalanan memiliki cerita, dan kami
-                  berkomitmen untuk menjadi bagian dari cerita indah Anda dengan
-                  menyediakan kendaraan terbaik dan layanan yang melampaui
-                  ekspektasi.
-                </p>
-              </div>
-              <div
-                className="relative h-96 animate-fade-in-left"
-                style={{ animationDelay: "400ms" }}
-              >
-                <Image
-                  src={storyImage1}
-                  data-ai-hint="car key handshake"
-                  alt="rental mobil medan"
-                  width={600}
-                  height={400}
-                  className="absolute top-0 left-0 rounded-2xl shadow-lg w-4/5 h-4/5 object-cover border-4 border-card cursor-pointer transition-transform duration-300 hover:scale-105"
-                  onClick={() => openLightbox(storyImage1)}
-                />
-                <Image
-                  src={storyImage2}
-                  data-ai-hint="smiling customer service"
-                  alt="cerita rental mobil medan"
-                  width={400}
-                  height={600}
-                  className="absolute bottom-0 right-0 rounded-2xl shadow-2xl w-1/2 h-2/3 object-cover border-4 border-card cursor-pointer transition-transform duration-300 hover:scale-105"
-                  onClick={() => openLightbox(storyImage2)}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Core Values Section */}
-        <section className="py-20 md:py-32 bg-card/20">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-                Nilai-Nilai Kami
-              </h2>
-              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-                Tiga pilar utama yang menjadi fondasi kepercayaan dan kepuasan
-                pelanggan kami.
+      <div className="bg-background text-foreground">
+        <section className="section-shell py-16 md:py-20">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+            <div>
+              <span className="section-label">Medina Rentcar Medan</span>
+              <h1 className="mt-5 text-4xl font-black tracking-[-0.06em] md:text-6xl">Profil bisnis kami yang berakar di Medan.</h1>
+              <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground md:text-lg">
+                Medina Rentcar adalah bagian dari PT VICKY RENTAL NUSANTARA, dengan fokus pada kendaraan sewa yang siap mendukung perjalanan bisnis, keluarga, wisata, dan kebutuhan acara di Medan serta sekitarnya.
               </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button type="button" onClick={() => openWhatsApp("Halo Medina Rentcar, saya ingin bertanya mengenai layanan.")} className="rounded-full bg-primary px-6 py-6 font-semibold text-primary-foreground">
+                  Hubungi kami
+                </Button>
+                <Button asChild variant="secondary" className="rounded-full border border-border bg-background px-6 py-6 font-semibold">
+                  <a href="/kontak">Lihat kontak</a>
+                </Button>
+              </div>
             </div>
-            <div className="grid md:grid-cols-3 gap-8">
-              {coreValues.map((value, index) => (
-                <div
-                  key={index}
-                  className="animate-fade-in-up"
-                  style={{ animationDelay: `${200 + index * 200}ms` }}
-                >
-                  <Card className="bg-card/50 border-border/20 p-8 rounded-2xl flex flex-col items-center text-center transform transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2 h-full">
-                    <div className="p-4 bg-primary/10 rounded-full mb-6 ring-4 ring-primary/20">
-                      {value.icon}
-                    </div>
-                    <h3 className="text-2xl font-bold mb-3">{value.title}</h3>
-                    <p className="text-muted-foreground">{value.description}</p>
-                  </Card>
+
+            <div className="relative">
+              <div className="surface-panel overflow-hidden p-3 md:p-4">
+                <div className="relative overflow-hidden rounded-[26px]">
+                  <Image src={heroImage} alt="Medina Rentcar Medan" width={1200} height={900} className="h-[420px] w-full object-cover md:h-[560px]" onClick={() => openLightbox(heroImage)} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-16 md:py-24">
+          <div className="section-shell grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+            <div className="relative h-[420px] md:h-[520px]">
+              <Image src={storyImage1} alt="Kendaraan Medina Rentcar" width={900} height={650} className="absolute left-0 top-0 h-[64%] w-[68%] rounded-[26px] border border-border/80 object-cover shadow-[0_24px_70px_-35px_rgba(15,23,42,0.55)]" onClick={() => openLightbox(storyImage1)} />
+              <Image src={storyImage2} alt="Tim Medin Rentcar" width={700} height={900} className="absolute bottom-0 right-0 h-[68%] w-[52%] rounded-[26px] border border-border/80 object-cover shadow-[0_24px_70px_-35px_rgba(15,23,42,0.6)]" onClick={() => openLightbox(storyImage2)} />
+            </div>
+
+            <div>
+              <span className="section-label">Cerita kami</span>
+              <h2 className="mt-5 text-3xl font-bold tracking-[-0.05em] md:text-5xl">Transportasi lokal yang lebih dekat dengan kebutuhan Anda.</h2>
+              <div className="mt-6 space-y-5 text-base leading-7 text-muted-foreground md:text-lg">
+                <p>
+                  Medina Rentcar didirikan sebagai penyedia jasa sewa mobil yang memahami kebutuhan mobilitas di Medan. Kami membantu pelanggan yang membutuhkan kendaraan untuk perjalanan keluarga, bisnis, wisata, dan kegiatan spesial tanpa membuat prosesnya terasa rumit.
+                </p>
+                <p>
+                  Sebagai bagian dari PT VICKY RENTAL NUSANTARA, kami berkomitmen untuk menjaga standar layanan yang praktis, teratur, dan mudah diakses oleh masyarakat Medan serta pengunjung yang datang ke kota ini.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-card/30 py-16 md:py-24">
+          <div className="section-shell">
+            <div className="mb-10 max-w-2xl">
+              <span className="section-label">Apa yang kami fokuskan</span>
+              <h2 className="mt-5 text-3xl font-bold tracking-[-0.05em] md:text-5xl">Bisnis lokal yang mengutamakan kenyamanan dan kejelasan.</h2>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {values.map((value) => (
+                <div key={value.title} className="surface-panel p-6 md:p-7">
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 ring-1 ring-primary/20">{value.icon}</div>
+                  <h3 className="text-xl font-bold tracking-[-0.04em]">{value.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{value.description}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Lokasi Section */}
-        <section className="py-20 md:py-32">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-                Lokasi Kantor Kami
-              </h2>
-              <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                Kunjungi kami untuk konsultasi langsung atau sekadar menyapa.
-                Kami selalu senang bertemu dengan Anda.
-              </p>
+        <section className="py-16 md:py-24">
+          <div className="section-shell grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+            <div className="overflow-hidden rounded-[28px] border border-border/80">
+              <iframe src={mapsEmbedUrl} width="100%" height="440" style={{ border: 0 }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             </div>
-            <div className="grid lg:grid-cols-2 gap-12 md:gap-16 items-center">
-              <div
-                className="animate-fade-in-right"
-                style={{ animationDelay: "200ms" }}
-              >
-                <div className="rounded-2xl shadow-2xl overflow-hidden border-4 border-primary/20">
-                  <iframe
-                    src={mapsEmbedUrl}
-                    width="100%"
-                    height="450"
-                    style={{ border: 0 }}
-                    allowFullScreen={true}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  ></iframe>
-                </div>
-              </div>
-              <div
-                className="animate-fade-in-left"
-                style={{ animationDelay: "400ms" }}
-              >
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-primary/10 rounded-full text-primary ring-4 ring-primary/20 mt-1">
-                    <MapPin size={24} />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold">Alamat Kantor Pusat</h3>
-                    <p className="text-muted-foreground text-xl mt-1">
-                      {officeLocation}
-                    </p>
-                    <Button asChild className="mt-4 rounded-full font-bold">
-                      <a
-                        href={`https://maps.app.goo.gl/hs6YVJcmubyxizxi8`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Lihat di Google Maps
-                      </a>
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        {/* Social Media Section */}
-        <section className="py-20 md:py-32 bg-card/20">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-                Ikuti Perjalanan Kami
-              </h2>
-              <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                Dapatkan update terbaru, promo spesial, dan lihat keseruan
-                perjalanan pelanggan kami di media sosial.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              <div
-                className="animate-fade-in-up"
-                style={{ animationDelay: "200ms" }}
-              >
-                <Card className="bg-card/50 p-8 rounded-2xl flex flex-col items-center text-center h-full">
-                  <Instagram className="h-12 w-12 text-primary mb-4" />
-                  <h3 className="text-2xl font-bold mb-2">Instagram</h3>
-                  <p className="text-muted-foreground mb-6 flex-grow">
-                    Lihat armada terbaru kami, promo spesial, dan momen-momen
-                    indah dari perjalanan pelanggan.
-                  </p>
-                  <Button asChild className="rounded-full font-bold mt-4">
-                    <a
-                      href="https://www.instagram.com/medinarentcarmedan"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      @medinarentcarmedan
-                    </a>
-                  </Button>
-                </Card>
-              </div>
-              <div
-                className="animate-fade-in-up"
-                style={{ animationDelay: "400ms" }}
-              >
-                <Card className="bg-card/50 p-8 rounded-2xl flex flex-col items-center text-center h-full">
-                  <TikTokIcon className="h-12 w-12 text-primary mb-4" />
-                  <h3 className="text-2xl font-bold mb-2">TikTok</h3>
-                  <p className="text-muted-foreground mb-6 flex-grow">
-                    Tonton video singkat, tips perjalanan seru, dan konten di
-                    balik layar dari operasional kami.
-                  </p>
-                  <Button asChild className="rounded-full font-bold mt-4">
-                    <a
-                      href="https://www.tiktok.com/@ptvickyrentalnusantara?_t=ZS-8ymknhj3WWw&_r=1"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      @ptvickyrentalnusantara
-                    </a>
-                  </Button>
-                </Card>
+            <div>
+              <span className="section-label">Lokasi</span>
+              <h2 className="mt-5 text-3xl font-bold tracking-[-0.05em] md:text-5xl">Kantor pusat kami di Medan.</h2>
+              <p className="mt-5 text-base leading-7 text-muted-foreground md:text-lg">{officeLocation}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button asChild className="rounded-full bg-primary px-6 py-6 font-semibold text-primary-foreground">
+                  <a href="https://maps.app.goo.gl/hs6YVJcmubyxizxi8" target="_blank" rel="noopener noreferrer">Buka lokasi</a>
+                </Button>
+                <Button asChild variant="secondary" className="rounded-full border border-border bg-background px-6 py-6 font-semibold">
+                  <a href="/kontak">Kontak langsung</a>
+                </Button>
               </div>
             </div>
           </div>

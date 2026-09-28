@@ -37,47 +37,23 @@ export function TikTokIcon({ className }: { className?: string }) {
 
 export function Header() {
   const navItems = [
-    { href: "/", label: "Beranda", icon: <Home className="h-6 w-6" /> },
-    { href: "/armada", label: "Armada", icon: <Car className="h-6 w-6" /> },
-    {
-      href: "/layanan",
-      label: "Layanan",
-      icon: <LayoutList className="h-6 w-6" />,
-    },
-    {
-      href: "/galeri",
-      label: "Galeri",
-      icon: <GalleryHorizontal className="h-6 w-6" />,
-    },
-    { href: "/tentang", label: "Tentang", icon: <Info className="h-6 w-6" /> },
-    { href: "/faq", label: "FAQ", icon: <FileQuestion className="h-6 w-6" /> },
-    {
-      href: "/kontak",
-      label: "Kontak",
-      icon: <Mail className="h-6 w-6" />,
-      desktopHidden: true,
-    },
-    {
-      href: "/syarat-ketentuan",
-      label: "Syarat & Ketentuan",
-      icon: <FileText className="h-6 w-6" />,
-      desktopHidden: true,
-    },
+    { href: "/", label: "Beranda", icon: <Home className="h-5 w-5" /> },
+    { href: "/armada", label: "Armada", icon: <Car className="h-5 w-5" /> },
+    { href: "/layanan", label: "Layanan", icon: <LayoutList className="h-5 w-5" /> },
+    { href: "/galeri", label: "Galeri", icon: <GalleryHorizontal className="h-5 w-5" /> },
+    { href: "/tentang", label: "Tentang", icon: <Info className="h-5 w-5" /> },
+    { href: "/faq", label: "FAQ", icon: <FileQuestion className="h-5 w-5" /> },
+    { href: "/kontak", label: "Kontak", icon: <Mail className="h-5 w-5" />, desktopHidden: true },
+    { href: "/syarat-ketentuan", label: "Syarat & Ketentuan", icon: <FileText className="h-5 w-5" />, desktopHidden: true },
   ];
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
   const [isWhatsAppModalOpen, setIsWhatsAppModalOpen] = React.useState(false);
   const pathname = usePathname();
-
-  const whatsappMessage =
-    "Halo Medina Rentcar, saya tertarik untuk menyewa mobil.";
+  const whatsappMessage = "Halo Medina Rentcar, saya tertarik untuk menyewa mobil.";
 
   React.useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
@@ -87,77 +63,42 @@ export function Header() {
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
-  const mobileMenuVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { duration: 0.3 } },
-  };
-
-  const navItemVariants = {
-    hidden: { opacity: 0, y: -20 },
-    visible: (i: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        delay: i * 0.08 + 0.2,
-        duration: 0.4,
-        ease: "easeOut",
-      },
-    }),
-  };
-
   return (
     <>
-      <header className="relative z-40 bg-background/80 backdrop-blur-sm sticky top-0">
-        <div className="container mx-auto flex h-24 items-center justify-between gap-4 px-6">
-          <div className="flex-shrink-0">
-            <Link href="/" className="flex items-center gap-2">
-              <Image
-                src="/logo.png"
-                alt="Medina Rentcar Logo"
-                width={160}
-                height={40}
-                className="h-10 w-auto"
-                priority
-              />
-            </Link>
-          </div>
+      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
+        <div className="section-shell flex h-20 items-center justify-between gap-6">
+          <Link href="/" className="flex items-center gap-3">
+            <Image src="/logo.webp" alt="Medina Rentcar Logo" width={180} height={42} className="h-10 w-auto" priority />
+          </Link>
 
-          <div className="hidden md:flex items-center justify-end flex-1 gap-4">
-            <nav className="flex items-center justify-center bg-card/50 px-4 py-2 rounded-full border border-border/20 shadow-sm">
-              {navItems
-                .filter((item) => !item.desktopHidden)
-                .map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={cn(
-                      "rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-primary whitespace-nowrap",
-                      pathname === item.href
-                        ? "bg-primary/10 text-primary"
-                        : "text-foreground/80"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+          <div className="hidden flex-1 items-center justify-end gap-4 md:flex">
+            <nav className="flex items-center gap-1 rounded-full border border-border/70 bg-card/80 px-2 py-2 shadow-[0_12px_30px_-20px_rgba(15,23,42,0.35)]">
+              {navItems.filter((item) => !item.desktopHidden).map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "rounded-full px-4 py-2 text-sm font-medium transition-all",
+                    pathname === item.href ? "bg-primary/10 text-primary" : "text-foreground/75 hover:text-foreground"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ))}
             </nav>
             <Button
-              asChild
-              className="rounded-full font-bold whitespace-nowrap"
+              type="button"
               onClick={() => setIsWhatsAppModalOpen(true)}
+              className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 px-5 py-2.5 text-sm font-semibold shadow-[0_18px_30px_-18px_rgba(203,141,37,0.8)]"
             >
-              <button type="button">Booking via WA</button>
+              Tanya Armada
             </Button>
           </div>
 
           <div className="md:hidden">
-            <Button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              variant="ghost"
-              size="icon"
-            >
-              <Menu className="h-6 w-6" />
-              <span className="sr-only">Buka Menu</span>
+            <Button type="button" variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen((value) => !value)}>
+              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              <span className="sr-only">Buka menu</span>
             </Button>
           </div>
         </div>
@@ -165,101 +106,51 @@ export function Header() {
 
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            exit="hidden"
-            variants={mobileMenuVariants}
-            className="fixed inset-0 z-50 h-screen bg-background/95 backdrop-blur-lg md:hidden"
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            <motion.div
-              className="container mx-auto flex h-full flex-col bg-card"
-              onClick={(e) => e.stopPropagation()}
-              initial={{ x: "100%" }}
-              animate={{ x: 0, transition: { duration: 0.4, ease: "circOut" } }}
-              exit={{
-                x: "100%",
-                transition: { duration: 0.3, ease: "circIn" },
-              }}
-            >
-              <div className="flex h-24 items-center justify-between px-6">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 bg-background/95 px-5 pb-8 pt-4 backdrop-blur-md md:hidden">
+            <motion.div initial={{ y: -14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} className="flex h-full flex-col">
+              <div className="flex items-center justify-between pb-4">
                 <Link href="/" className="flex items-center gap-2">
-                  <Image
-                    src="/logo.png"
-                    alt="Medina Rentcar Logo"
-                    width={160}
-                    height={40}
-                    className="h-10 w-auto"
-                    priority
-                  />
+                  <Image src="/logo.webp" alt="Medina Rentcar Logo" width={180} height={42} className="h-10 w-auto" priority />
                 </Link>
-                <Button
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  variant="ghost"
-                  size="icon"
-                >
+                <Button type="button" variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
                   <X className="h-6 w-6" />
-                  <span className="sr-only">Tutup Menu</span>
                 </Button>
               </div>
 
-              <div className="flex-grow overflow-y-auto px-6 pb-8">
-                <nav className="flex flex-col items-stretch gap-2">
-                  {navItems.map((item, i) => (
-                    <motion.a
-                      key={item.href}
-                      href={item.href}
-                      custom={i}
-                      variants={navItemVariants}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={cn(
-                        "flex items-center gap-4 text-2xl font-bold transition-colors hover:text-primary w-full p-4 rounded-lg",
-                        pathname === item.href
-                          ? "text-primary bg-primary/10"
-                          : "text-foreground"
-                      )}
-                    >
-                      {item.icon}
-                      <span>{item.label}</span>
-                    </motion.a>
-                  ))}
-                </nav>
-              </div>
+              <nav className="mt-4 flex flex-1 flex-col gap-2 overflow-y-auto">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={cn(
+                      "flex items-center gap-3 rounded-2xl px-4 py-3 text-base font-medium transition-colors",
+                      pathname === item.href ? "bg-primary/10 text-primary" : "text-foreground/80 hover:bg-secondary"
+                    )}
+                  >
+                    {item.icon}
+                    <span>{item.label}</span>
+                  </Link>
+                ))}
+              </nav>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  transition: { delay: 0.8, duration: 0.4 },
+              <Separator className="my-4" />
+              <Button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  setIsWhatsAppModalOpen(true);
                 }}
-                className="flex-shrink-0 p-6"
+                className="w-full rounded-full bg-primary text-primary-foreground py-6 text-base font-semibold"
               >
-                <Separator className="my-6" />
-                <Button
-                  asChild
-                  size="lg"
-                  className="w-full rounded-full font-bold text-lg py-7"
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    setIsWhatsAppModalOpen(true);
-                  }}
-                >
-                  <button type="button">Booking via WA</button>
-                </Button>
-              </motion.div>
+                Tanya Armada
+              </Button>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <WhatsAppModal
-        isOpen={isWhatsAppModalOpen}
-        onClose={() => setIsWhatsAppModalOpen(false)}
-        message={whatsappMessage}
-        phoneNumber="6282277757234"
-      />
+      <WhatsAppModal isOpen={isWhatsAppModalOpen} onClose={() => setIsWhatsAppModalOpen(false)} message={whatsappMessage} phoneNumber="6282277757234" />
     </>
   );
 }

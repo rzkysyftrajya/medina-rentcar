@@ -1,79 +1,65 @@
+import Link from "next/link";
+
+const sections = [
+  {
+    title: "1. Definisi",
+    content:
+      "Kami, Perusahaan, atau Medina Rentcar merujuk pada penyedia layanan sewa kendaraan. Anda atau Penyewa merujuk pada individu atau entitas yang menyewa kendaraan dari kami. Kendaraan merujuk pada mobil yang disewakan.",
+  },
+  {
+    title: "2. Persyaratan penyewa",
+    content:
+      "Penyewa wajib memiliki Surat Izin Mengemudi (SIM A) yang masih berlaku. Penyewa wajib menyerahkan fotokopi atau foto asli dari Kartu Tanda Penduduk (E-KTP), SIM A, dan satu dokumen identitas tambahan seperti NPWP, Paspor, atau ID Card perusahaan. Penyewa dari luar kota diwajibkan menunjukkan bukti tiket pesawat kedatangan sebagai jaminan tambahan. Perusahaan berhak menolak permohonan sewa jika penyewa tidak memenuhi persyaratan verifikasi yang ditentukan.",
+  },
+  {
+    title: "3. Penggunaan kendaraan",
+    content:
+      "Kendaraan tidak boleh digunakan untuk kegiatan ilegal, termasuk balapan, tindak kriminal, atau mengangkut barang terlarang. Penyewa bertanggung jawab penuh atas semua denda parkir, pelanggaran lalu lintas, dan biaya tol selama masa sewa. Kendaraan tidak boleh digadaikan atau disewakan kembali kepada pihak ketiga. Penggunaan kendaraan hanya diizinkan untuk wilayah yang telah disepakati saat pemesanan.",
+  },
+  {
+    title: "4. Pembayaran dan durasi sewa",
+    content:
+      "Durasi sewa harian adalah 24 jam. Pembayaran uang muka (DP) minimal 50% diperlukan untuk konfirmasi pemesanan. Pelunasan dilakukan pada saat serah terima kendaraan di awal masa sewa. Jika terjadi kelebihan waktu, ketentuan lebih lanjut akan disesuaikan dengan jadwal sewa yang telah disepakati.",
+  },
+  {
+    title: "5. Asuransi dan kerusakan",
+    content:
+      "Semua kendaraan kami dilindungi oleh asuransi All Risk. Jika terjadi kecelakaan atau kerusakan, penyewa wajib segera melaporkan kejadian kepada kami. Asuransi tidak mencakup kerusakan yang disebabkan oleh kelalaian penyewa, seperti kunci hilang, kerusakan interior karena merokok, banjir, atau kerusuhan. Biaya perbaikan untuk kerusakan semacam itu akan ditanggung sepenuhnya oleh penyewa.",
+  },
+  {
+    title: "6. Pembatalan",
+    content:
+      "Pembatalan yang dilakukan lebih dari 24 jam sebelum waktu sewa dimulai, uang muka akan dikembalikan 50%. Pembatalan yang dilakukan kurang dari 24 jam sebelum waktu sewa dimulai, uang muka tidak dapat dikembalikan.",
+  },
+];
+
 export default function TermsAndConditionsPage() {
   return (
     <div className="bg-background text-foreground">
-      <div className="container mx-auto px-6 py-24 sm:py-32">
-        <div className="max-w-4xl mx-auto animate-fade-in-up">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-center mb-4">
-            Syarat & Ketentuan
-          </h1>
-          <p className="text-muted-foreground text-center mb-12">
-            Terakhir diperbarui: 8 Juli 2024. Harap baca syarat dan ketentuan ini dengan saksama sebelum menggunakan layanan kami.
-          </p>
+      <section className="section-shell py-16 md:py-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="section-label">Syarat & ketentuan</span>
+          <h1 className="mt-5 text-4xl font-black tracking-[-0.06em] md:text-6xl">Informasi penting sebelum mulai perjalanan.</h1>
+          <p className="mt-5 text-base leading-7 text-muted-foreground md:text-lg">Silakan baca ketentuan berikut dengan jelas sebelum melakukan pemesanan atau menggunakan layanan kami.</p>
+        </div>
+      </section>
 
-          <div className="prose prose-lg dark:prose-invert max-w-none mx-auto space-y-8">
-            <section>
-              <h2 className="text-2xl font-bold text-primary">1. Definisi</h2>
-              <p>
-                <strong>"Kami"</strong>, <strong>"Perusahaan"</strong>, atau <strong>"Medina Rentcar"</strong> merujuk pada penyedia layanan sewa kendaraan.
-                <strong>"Anda"</strong> atau <strong>"Penyewa"</strong> merujuk pada individu atau entitas yang menyewa kendaraan dari kami.
-                <strong>"Kendaraan"</strong> merujuk pada mobil yang disewakan.
-              </p>
-            </section>
+      <section className="section-shell pb-16 md:pb-24">
+        <div className="mx-auto max-w-4xl space-y-5">
+          {sections.map((section) => (
+            <article key={section.title} className="surface-panel p-6 md:p-8">
+              <h2 className="text-2xl font-bold tracking-[-0.04em] text-primary md:text-3xl">{section.title}</h2>
+              <p className="mt-4 text-base leading-7 text-muted-foreground md:text-lg">{section.content}</p>
+            </article>
+          ))}
 
-            <section>
-              <h2 className="text-2xl font-bold text-primary">2. Persyaratan Penyewa (Lepas Kunci)</h2>
-              <ul className="list-disc list-outside space-y-2 pl-6">
-                <li>Penyewa wajib memiliki Surat Izin Mengemudi (SIM A) yang masih berlaku.</li>
-                <li>Penyewa wajib menyerahkan fotokopi atau foto asli dari Kartu Tanda Penduduk (E-KTP), SIM A, dan satu dokumen identitas tambahan (NPWP, Paspor, atau ID Card Perusahaan).</li>
-                <li>Penyewa dari luar kota diwajibkan untuk menunjukkan bukti tiket pesawat kedatangan sebagai jaminan tambahan.</li>
-                <li>Perusahaan berhak menolak permohonan sewa jika penyewa tidak memenuhi persyaratan verifikasi yang ditentukan.</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-primary">3. Penggunaan Kendaraan</h2>
-               <ul className="list-disc list-outside space-y-2 pl-6">
-                <li>Kendaraan tidak boleh digunakan untuk kegiatan ilegal, termasuk namun tidak terbatas pada balapan, tindak kriminal, atau mengangkut barang terlarang.</li>
-                <li>Penyewa bertanggung jawab penuh atas semua denda parkir, pelanggaran lalu lintas, dan biaya tol selama masa sewa.</li>
-                <li>Kendaraan tidak boleh digadaikan atau disewakan kembali kepada pihak ketiga.</li>
-                <li>Penggunaan kendaraan hanya diizinkan untuk wilayah yang telah disepakati saat pemesanan. Penggunaan di luar wilayah yang disepakati harus mendapatkan persetujuan tertulis dari kami.</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-primary">4. Pembayaran dan Durasi Sewa</h2>
-               <ul className="list-disc list-outside space-y-2 pl-6">
-                <li>Durasi sewa harian adalah 24 jam.</li>
-                <li>Biaya kelebihan waktu (overtime) adalah 10% dari harga sewa per hari untuk setiap jamnya. Kelebihan lebih dari 5 jam akan dihitung sebagai biaya sewa 1 hari penuh.</li>
-                <li>Pembayaran uang muka (DP) minimal 50% diperlukan untuk konfirmasi pemesanan.</li>
-                <li>Pelunasan dilakukan pada saat serah terima kendaraan di awal masa sewa.</li>
-              </ul>
-            </section>
-            
-            <section>
-              <h2 className="text-2xl font-bold text-primary">5. Asuransi dan Kerusakan</h2>
-              <ul className="list-disc list-outside space-y-2 pl-6">
-                <li>Semua kendaraan kami dilindungi oleh asuransi All Risk (kerusakan komprehensif).</li>
-                <li>Jika terjadi kecelakaan yang mengakibatkan kerusakan pada kendaraan, penyewa wajib menanggung biaya klaim asuransi (Own Risk/Deductible) sesuai ketentuan polis.</li>
-                <li>Penyewa wajib segera melaporkan setiap kerusakan atau kecelakaan kepada kami dalam waktu 1x24 jam.</li>
-                <li>Asuransi tidak mencakup kerusakan yang disebabkan oleh kelalaian penyewa (misalnya: kunci hilang, kerusakan interior karena merokok, banjir, atau kerusuhan). Biaya perbaikan untuk kerusakan tersebut akan ditanggung sepenuhnya oleh penyewa.</li>
-              </ul>
-            </section>
-            
-             <section>
-              <h2 className="text-2xl font-bold text-primary">6. Pembatalan</h2>
-              <ul className="list-disc list-outside space-y-2 pl-6">
-                <li>Pembatalan yang dilakukan lebih dari 24 jam sebelum waktu sewa dimulai, uang muka akan dikembalikan 50%.</li>
-                <li>Pembatalan yang dilakukan kurang dari 24 jam sebelum waktu sewa dimulai, uang muka tidak dapat dikembalikan (hangus).</li>
-              </ul>
-            </section>
-
-            <p className="pt-8 border-t border-border/20">
-              Dengan melakukan pemesanan, Anda dianggap telah membaca, memahami, dan menyetujui semua syarat dan ketentuan yang tercantum di halaman ini.
+          <div className="surface-panel p-6 md:p-8">
+            <p className="text-base leading-7 text-muted-foreground md:text-lg">
+              Dengan melakukan pemesanan, Anda dianggap telah membaca, memahami, dan menyetujui semua syarat dan ketentuan yang tercantum di halaman ini. Jika ada kebutuhan atau pertanyaan lebih lanjut, silakan hubungi kami melalui halaman <Link href="/kontak" className="font-semibold text-primary underline-offset-4 hover:underline">kontak</Link>.
             </p>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

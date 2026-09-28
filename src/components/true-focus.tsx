@@ -62,7 +62,7 @@ const TrueFocus = ({
 
   const handleMouseLeave = () => {
     if (manualMode) {
-       setCurrentIndex(lastActiveIndex);
+       setCurrentIndex(lastActiveIndex ?? 0);
     }
   };
 
@@ -76,7 +76,9 @@ const TrueFocus = ({
         return (
           <span
             key={index}
-            ref={(el) => (wordRefs.current[index] = el)}
+            ref={(el) => {
+              wordRefs.current[index] = el;
+            }}
             className="relative cursor-pointer"
             style={{
               filter: `blur(${isActive ? 0 : blurAmount}px)`,

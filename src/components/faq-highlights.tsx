@@ -14,8 +14,8 @@ const highlightFaqs = [
       answer: "Anda wajib menyediakan E-KTP dan SIM A yang berlaku. Sebagai jaminan tambahan, penyewa dari luar kota juga diwajibkan menunjukkan bukti tiket pesawat.",
     },
     {
-      question: "Apakah harga sewa sudah termasuk supir dan BBM?",
-      answer: "Kami menyediakan paket lengkap dengan supir dan BBM untuk perjalanan dalam kota. Untuk sewa lepas kunci, berlaku kebijakan BBM level-to-level.",
+            question: "Apakah kebutuhan operasional sudah termasuk sopir dan BBM?",
+            answer: "Kami menyediakan paket lengkap untuk perjalanan dalam kota dengan sopir dan kebutuhan operasional yang sudah disesuaikan. Untuk lepas kunci, kebijakan pengisian bahan bakar mengikuti level saat mobil diterima.",
     },
     {
       question: "Bisakah mobil diantar ke bandara atau hotel?",

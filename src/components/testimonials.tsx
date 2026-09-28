@@ -87,15 +87,21 @@ export function Testimonials() {
               style={{ animationDelay: testimonial.delay }}
             >
               <Card className="bg-card/50 border-border/20 p-8 rounded-2xl flex flex-col items-center text-center gap-6 transform transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-1 h-full">
-                <Image
-                  src={testimonial.image}
-                  data-ai-hint={testimonial.hint}
-                  alt={testimonial.name}
-                  width={80}
-                  height={80}
-                  className="rounded-full border-4 border-primary/50 flex-shrink-0 cursor-pointer transition-transform duration-300 hover:scale-110"
+                <button
+                  type="button"
+                  aria-label={`Lihat foto ${testimonial.name}`}
+                  className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-full border-4 border-primary/50 transition-transform duration-300 hover:scale-110"
                   onClick={() => openLightbox(testimonial.image)}
-                />
+                >
+                  <Image
+                    src={testimonial.image}
+                    data-ai-hint={testimonial.hint}
+                    alt={testimonial.name}
+                    fill
+                    sizes="80px"
+                    className="object-cover"
+                  />
+                </button>
                 <blockquote className="text-muted-foreground italic text-lg mb-2 flex-grow">
                   "{testimonial.quote}"
                 </blockquote>

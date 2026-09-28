@@ -1,82 +1,89 @@
 "use client";
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, MapPinned, PlaneTakeoff, ShieldCheck, Users } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import { WhatsAppModal } from "./whatsapp-modal";
 
 const packages = [
   {
     id: "lepasKunci",
-    name: "Sewa Lepas Kunci (Self-Drive)",
+    name: "Self-drive",
+    subtitle: "Jelajah Medan sesuai ritme Anda.",
+    image: "/layanan/self-drive.webp",
     details: [
-      "Kebebasan menjelajah Medan sesuai jadwal Anda.",
-      "Pilihan mobil matic atau manual dalam kondisi prima.",
-      "Syarat dan ketentuan berlaku (E-KTP, SIM A, dll).",
-      "Asuransi untuk ketenangan selama berkendara.",
+      "Kebebasan menyusun jadwal perjalanan sendiri.",
+      "Pilihan mobil matic atau manual dalam kondisi siap pakai.",
+      "Syarat dan ketentuan berlaku untuk pengambilan kendaraan.",
+      "Proses yang jelas untuk perjalanan pribadi maupun keluarga.",
     ],
-    price: "Mulai dari Rp 350.000",
+    accent: "Paling fleksibel",
   },
   {
     id: "dalamKota",
-    name: "Paket Dalam Kota (Dengan Supir)",
+    name: "Dengan supir",
+    subtitle: "Nyaman untuk kebutuhan harian maupun bisnis.",
+    image: "/layanan/dengan-supir.webp",
     details: [
-      "Sewa 12 Jam termasuk supir profesional.",
-      "Termasuk biaya bahan bakar untuk area Medan.",
-      "Gratis air mineral untuk penumpang.",
-      "Pilihan ideal untuk meeting atau jalan-jalan di kota.",
+      "Supir profesional yang familiar dengan area Medan.",
+      "Cocok untuk meeting, acara, dan rute kota yang padat.",
+      "Kendaraan dibersihkan dan siap digunakan sebelum penjemputan.",
+      "Mudah dikoordinasikan untuk jadwal yang lebih terencana.",
     ],
-    price: "Mulai dari Rp 450.000",
-  },
-  {
-    id: "antarKota",
-    name: "Paket Antar Kota",
-    details: [
-      "Layanan antar jemput ke kota-kota tetangga.",
-      "Supir berpengalaman dengan rute luar kota.",
-      "Harga sudah termasuk tol dan parkir.",
-      "Kenyamanan ekstra untuk perjalanan jauh.",
-    ],
-    price: "Hubungi untuk penawaran",
+    accent: "Untuk jadwal padat",
   },
   {
     id: "wisataToba",
-    name: "Paket Wisata Danau Toba",
+    name: "Wisata & antar kota",
+    subtitle: "Rute santai menuju destinasi favorit Sumut.",
+    image: "/layanan/wisata-antar-kota.webp",
     details: [
-      "Trip 2 Hari 1 Malam ke destinasi ikonik.",
-      "Mengunjungi Parapat, Pulau Samosir, dan Tomok.",
-      "Akomodasi dan supir yang juga menjadi guide.",
-      "Pengalaman wisata tak terlupakan dijamin.",
+      "Cocok untuk perjalanan ke Berastagi, Parapat, dan destinasi lain di sekitar Medan.",
+      "Konsultasi rute sesuai kebutuhan perjalanan Anda.",
+      "Pilihan kendaraan yang sesuai untuk keluarga atau rombongan.",
+      "Dukungan perjalanan yang lebih nyaman untuk durasi lebih panjang.",
     ],
-    price: "Mulai dari Rp 1.500.000",
+    accent: "Rute santai & menarik",
   },
   {
     id: "sewaBulanan",
-    name: "Sewa Korporat & Bulanan",
+    name: "Korporat & bulanan",
+    subtitle: "Solusi transportasi untuk kebutuhan operasional.",
+    image: "/layanan/korporat-dan-bulanan.webp",
     details: [
-      "Solusi transportasi jangka panjang untuk perusahaan.",
-      "Kontrak fleksibel dengan layanan perawatan penuh.",
-      "Pilihan unit beragam sesuai kebutuhan operasional.",
-      "Harga korporat yang kompetitif.",
+      "Mendukung kebutuhan mobil jangka panjang untuk perusahaan.",
+      "Pilihan unit yang disesuaikan dengan skala penggunaan.",
+      "Proses koordinasi yang lebih terstruktur untuk kebutuhan rutin.",
+      "Bantuan unit yang sesuai dengan perjalanan kerja harian.",
     ],
-    price: "Penawaran Khusus",
+    accent: "Untuk kebutuhan rutin",
   },
   {
     id: "weddingCar",
-    name: "Mobil Pernikahan",
+    name: "Pernikahan & acara",
+    subtitle: "Momen penting dengan sentuhan yang lebih tenang.",
+    image: "/layanan/pernikahan-dan-acara.webp",
     details: [
-      "Mobil mewah (Alphard, Camry) untuk hari spesial Anda.",
-      "Termasuk dekorasi bunga standar dan supir berpakaian rapi.",
-      "Layanan tepat waktu untuk kelancaran acara.",
-      "Jadikan momen pernikahan Anda lebih berkesan.",
+      "Unit yang cocok untuk acara spesial dan kebutuhan formal.",
+      "Kendaraan yang rapi dan siap untuk perjalanan momen penting.",
+      "Cocok untuk keluarga, pasangan, maupun kebutuhan acara tertentu.",
+      "Dukungan dari driver yang siap menjaga jadwal dengan baik.",
     ],
-    price: "Mulai dari Rp 1.200.000",
+    accent: "Untuk acara spesial",
+  },
+  {
+    id: "airport",
+    name: "Bandara & penjemputan",
+    subtitle: "Mulai dan selesai perjalanan dengan lebih mudah.",
+    image: "/layanan/bandara-dan-penjemputan.webp",
+    details: [
+      "Kesesuaian untuk kebutuhan kedatangan dan keberangkatan dari Kualanamu.",
+      "Sesuai untuk perjalanan bisnis, keluarga, maupun tujuan wisata.",
+      "Koordinasi lebih mudah sejak penjemputan sampai pengantaran.",
+      "Cocok untuk perjalanan yang mengutamakan efisiensi waktu.",
+    ],
+    accent: "Efisiensi waktu",
   },
 ];
 
@@ -90,65 +97,50 @@ export function ServicePackages() {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto">
-      <Accordion
-        type="single"
-        defaultValue="lepasKunci"
-        collapsible
-        className="w-full"
-      >
+    <div className="mx-auto w-full max-w-6xl">
+      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {packages.map((pkg) => (
-          <AccordionItem
-            key={pkg.id}
-            value={pkg.id}
-            className="border-none mb-4"
-          >
-            <AccordionTrigger className="flex justify-between items-center w-full p-6 rounded-2xl cursor-pointer transition-all duration-300 hover:no-underline bg-card/50 hover:bg-card/80 border border-border/20 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground data-[state=open]:shadow-lg data-[state=open]:shadow-primary/30">
-              <span className="text-xl md:text-2xl font-bold text-left">
-                {pkg.name}
-              </span>
-              <span className="text-lg md:text-xl font-semibold text-right">
-                {pkg.price}
-              </span>
-            </AccordionTrigger>
-            <AccordionContent className="mt-2 p-8 bg-card/80 rounded-b-2xl border-x border-b border-border/20">
-              <div className="grid md:grid-cols-3 gap-8 items-center">
-                <div className="md:col-span-2">
-                  <h3 className="text-2xl font-bold text-primary mb-4">
-                    Detail Paket
-                  </h3>
-                  <ul className="space-y-3">
-                    {pkg.details.map((detail, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <CheckCircle2 className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-                        <span className="text-muted-foreground">{detail}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="text-center md:text-right">
-                  <Button
-                    size="lg"
-                    className="w-full md:w-auto rounded-full font-bold bg-primary hover:bg-primary/90"
-                    onClick={() => handlePackageClick(pkg.name)}
-                  >
-                    Pesan Paket Ini
-                  </Button>
-                </div>
+          <article key={pkg.id} className="group overflow-hidden rounded-[28px] border border-border/70 bg-card/90 shadow-[0_24px_70px_-40px_rgba(15,23,42,0.48)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(15,23,42,0.6)]">
+            <div className="overflow-hidden bg-black">
+              <Image src={pkg.image} alt={pkg.name} width={900} height={900} className="aspect-square w-full object-contain" />
+            </div>
+
+            <div className="p-6">
+              <span className="mb-4 inline-flex h-7 w-48 items-center justify-start whitespace-nowrap rounded-full border border-primary/30 bg-primary/10 px-3 text-[10px] font-semibold uppercase tracking-[0.08em] text-primary">{pkg.accent}</span>
+              <div className="mb-4 flex items-center gap-2 text-primary">
+                {pkg.id === "lepasKunci" && <Users className="h-4 w-4" />}
+                {pkg.id === "dalamKota" && <ShieldCheck className="h-4 w-4" />}
+                {pkg.id === "wisataToba" && <MapPinned className="h-4 w-4" />}
+                {pkg.id === "sewaBulanan" && <CheckCircle2 className="h-4 w-4" />}
+                {pkg.id === "weddingCar" && <Users className="h-4 w-4" />}
+                {pkg.id === "airport" && <PlaneTakeoff className="h-4 w-4" />}
+                <span className="text-[11px] font-semibold uppercase tracking-[0.22em]">{pkg.name}</span>
               </div>
-            </AccordionContent>
-          </AccordionItem>
+
+              <h3 className="text-2xl font-bold tracking-[-0.04em]">{pkg.name}</h3>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">{pkg.subtitle}</p>
+
+              <ul className="mt-5 space-y-3">
+                {pkg.details.map((detail, i) => (
+                  <li key={i} className="flex items-start gap-3 text-sm leading-6 text-muted-foreground">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
+                    <span>{detail}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Button type="button" onClick={() => handlePackageClick(pkg.name)} className="mt-6 w-full rounded-full bg-primary text-primary-foreground font-semibold">
+                Konsultasi kebutuhan <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+          </article>
         ))}
-      </Accordion>
+      </div>
 
       <WhatsAppModal
         isOpen={isWhatsAppModalOpen}
         onClose={() => setIsWhatsAppModalOpen(false)}
-        message={
-          selectedPackage
-            ? `Halo Medina Rentcar, saya tertarik dengan ${selectedPackage}.`
-            : "Halo Medina Rentcar, saya tertarik untuk menyewa mobil."
-        }
+        message={selectedPackage ? `Halo Medina Rentcar, saya tertarik dengan layanan ${selectedPackage}.` : "Halo Medina Rentcar, saya tertarik untuk menyewa mobil."}
         phoneNumber="6282277757234"
       />
     </div>

@@ -31,22 +31,22 @@ const faqData = {
         "Kami sangat bangga dengan kualitas armada kami. Semua mobil kami adalah model tahun terbaru yang selalu dirawat secara berkala di bengkel resmi. Kebersihan interior dan eksterior juga menjadi prioritas utama kami sebelum mobil diserahkan kepada Anda.",
     },
   ],
-  harga: [
+  pembayaran: [
     {
       question: "Bagaimana cara melakukan pembayaran?",
       answer:
         "Pembayaran dapat dilakukan melalui transfer bank atau pembayaran tunai. Uang muka (DP) sebesar 50% wajib dibayarkan saat booking untuk mengunci jadwal, dan pelunasan dilakukan saat serah terima kendaraan.",
     },
     {
-      question: "Apakah harga sewa sudah termasuk BBM?",
+      question: "Apakah kebutuhan operasional sudah termasuk BBM?",
       answer:
-        "Untuk sewa dengan supir dalam kota, harga biasanya sudah termasuk BBM. Untuk sewa lepas kunci, kami menerapkan kebijakan BBM 'level-to-level', di mana Anda mengembalikan mobil dengan level BBM yang sama seperti saat diterima.",
+        "Untuk paket dengan sopir dalam kota, kebutuhan BBM biasanya sudah termasuk dalam koordinasi awal. Untuk lepas kunci, kami mengaplikasikan kebijakan pengembalian BBM sesuai level saat mobil diterima.",
     },
     {
       question:
-        "Apakah ada biaya tambahan untuk overtime (kelebihan waktu sewa)?",
+        "Apakah ada ketentuan tambahan untuk kelebihan waktu sewa?",
       answer:
-        "Ya, ada biaya overtime yang akan dikenakan jika Anda mengembalikan mobil melewati batas waktu sewa. Biaya overtime adalah 10% dari harga sewa harian, dihitung per jam. Kelebihan waktu lebih dari 5 jam akan dihitung sebagai sewa satu hari penuh.",
+        "Ya, ketentuan tambahan berlaku apabila mobil dikembalikan melebihi waktu sewa yang telah disepakati. Penyesuaian biasanya dihitung berdasarkan durasi kelebihan dan perjanjian awal yang telah disepakati.",
     },
     {
       question: "Apakah ada deposit atau uang jaminan?",
@@ -79,7 +79,7 @@ const faqData = {
   ],
 };
 
-const allFaqs = [...faqData.umum, ...faqData.harga, ...faqData.syarat];
+const allFaqs = [...faqData.umum, ...faqData.pembayaran, ...faqData.syarat];
 
 const faqPageSchema = {
   "@context": "https://schema.org",
@@ -102,86 +102,64 @@ export default function FAQPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema) }}
       />
-      <div className="bg-background">
-        <div className="container mx-auto px-6 py-24 sm:py-32">
-          <div className="text-center mb-16 max-w-3xl mx-auto animate-fade-in-up">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-              Pertanyaan Umum (FAQ)
-            </h1>
-            <p className="text-muted-foreground mt-4">
-              Temukan jawaban atas pertanyaan yang paling sering diajukan oleh
-              pelanggan kami. Jika tidak menemukan jawaban yang Anda cari,
-              jangan ragu untuk{" "}
-              <Link href="/kontak" className="text-primary hover:underline">
-                menghubungi kami
-              </Link>
-              .
+
+      <div className="bg-background text-foreground">
+        <section className="section-shell py-16 md:py-24">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="section-label">FAQ</span>
+            <h1 className="mt-5 text-4xl font-black tracking-[-0.06em] md:text-6xl">Pertanyaan yang sering ditanyakan.</h1>
+            <p className="mt-5 text-base leading-7 text-muted-foreground md:text-lg">
+              Temukan jawaban atas kebutuhan umum, proses booking, dan ketentuan penggunaan armada kami. Bila tidak menemukan jawaban yang Anda perlukan, kami siap menjawab melalui kontak yang tersedia.
             </p>
           </div>
-          <div
-            className="max-w-4xl mx-auto animate-fade-in-up"
-            style={{ animationDelay: "200ms" }}
-          >
+        </section>
+
+        <section className="section-shell pb-16 md:pb-24">
+          <div className="mx-auto max-w-5xl animate-fade-in-up" style={{ animationDelay: "200ms" }}>
             <Tabs defaultValue="umum" className="w-full">
-              <TabsList className="flex flex-col sm:flex-row h-auto sm:h-10 mb-8 p-1">
-                <TabsTrigger value="umum" className="w-full">
-                  Umum
-                </TabsTrigger>
-                <TabsTrigger value="harga" className="w-full">
-                  Harga &amp; Pembayaran
-                </TabsTrigger>
-                <TabsTrigger value="syarat" className="w-full">
-                  Syarat &amp; Ketentuan
-                </TabsTrigger>
+              <TabsList className="mb-8 grid w-full grid-cols-1 gap-2 sm:grid-cols-3">
+                <TabsTrigger value="umum" className="w-full rounded-full">Umum</TabsTrigger>
+                <TabsTrigger value="pembayaran" className="w-full rounded-full">Pembayaran</TabsTrigger>
+                <TabsTrigger value="syarat" className="w-full rounded-full">Syarat</TabsTrigger>
               </TabsList>
 
               <TabsContent value="umum">
-                <Accordion type="single" collapsible className="w-full">
+                <Accordion type="single" collapsible className="w-full space-y-3">
                   {faqData.umum.map((item, index) => (
                     <FaqItem key={`umum-${index}`} item={item} index={index} />
                   ))}
                 </Accordion>
               </TabsContent>
 
-              <TabsContent value="harga">
-                <Accordion type="single" collapsible className="w-full">
-                  {faqData.harga.map((item, index) => (
-                    <FaqItem key={`harga-${index}`} item={item} index={index} />
+              <TabsContent value="pembayaran">
+                <Accordion type="single" collapsible className="w-full space-y-3">
+                  {faqData.pembayaran.map((item, index) => (
+                    <FaqItem key={`pembayaran-${index}`} item={item} index={index} />
                   ))}
                 </Accordion>
               </TabsContent>
 
               <TabsContent value="syarat">
-                <Accordion type="single" collapsible className="w-full">
+                <Accordion type="single" collapsible className="w-full space-y-3">
                   {faqData.syarat.map((item, index) => (
-                    <FaqItem
-                      key={`syarat-${index}`}
-                      item={item}
-                      index={index}
-                    />
+                    <FaqItem key={`syarat-${index}`} item={item} index={index} />
                   ))}
                 </Accordion>
               </TabsContent>
             </Tabs>
           </div>
-        </div>
+        </section>
       </div>
     </>
   );
 }
 
-const FaqItem = ({
-  item,
-  index,
-}: {
-  item: { question: string; answer: string };
-  index: number;
-}) => (
-  <AccordionItem value={`item-${index}`} className="border-none mb-4">
-    <AccordionTrigger className="flex justify-between items-center w-full p-6 rounded-2xl text-left cursor-pointer transition-all duration-300 hover:no-underline bg-card/50 hover:bg-card/80 border border-border/20 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground data-[state=open]:shadow-lg data-[state=open]:shadow-primary/30">
-      <span className="text-lg md:text-xl font-bold">{item.question}</span>
+const FaqItem = ({ item, index }: { item: { question: string; answer: string }; index: number }) => (
+  <AccordionItem value={`item-${index}`} className="overflow-hidden rounded-[22px] border border-border/80 bg-card/80">
+    <AccordionTrigger className="flex w-full items-center justify-between gap-4 p-5 text-left hover:no-underline md:p-6">
+      <span className="text-base font-semibold text-left md:text-xl">{item.question}</span>
     </AccordionTrigger>
-    <AccordionContent className="mt-2 p-8 bg-card/80 rounded-b-2xl border-x border-b border-border/20 text-muted-foreground leading-relaxed">
+    <AccordionContent className="border-t border-border/80 bg-background/80 p-5 text-sm leading-7 text-muted-foreground md:p-6 md:text-base">
       {item.answer}
     </AccordionContent>
   </AccordionItem>

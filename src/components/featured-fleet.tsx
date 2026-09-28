@@ -1,41 +1,87 @@
-import { FleetCard } from './fleet-card';
-import { Button } from './ui/button';
-import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
-import { carData } from '@/lib/car-data';
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { carData } from "@/lib/car-data";
+import { Button } from "./ui/button";
+import { FleetCard } from "./fleet-card";
 
-// Select a few featured cars from the main data source
 const featuredCarSlugs = [
-  'toyota-alphard-2023',
-  'mitsubishi-pajero-2023',
-  'innova-zenix-2024',
-  'mitsubishi-xpander-2023',
+  "toyota-alphard-2023",
+  "mitsubishi-pajero-2023",
+  "innova-zenix-2024",
+  "toyota-fortuner-2023",
 ];
 
-const featuredCars = carData.filter(car => featuredCarSlugs.includes(car.slug));
-
+const featuredCars = carData.filter((car) => featuredCarSlugs.includes(car.slug));
+const heroCar = featuredCars[0];
+const supportingCars = featuredCars.slice(1);
 
 export function FeaturedFleet() {
-    return (
-        <section className="py-20 md:py-32 bg-card/20 overflow-hidden">
-            <div className="container mx-auto px-6">
-                <div className="text-center mb-16 animate-fade-in-up">
-                    <h2 className="text-4xl md:text-5xl font-bold tracking-tight">Armada Unggulan Kami</h2>
-                    <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">Dari sedan mewah hingga SUV tangguh, temukan kendaraan yang sempurna untuk kebutuhan Anda.</p>
+  return (
+    <section className="relative py-20 md:py-28">
+      <div className="section-shell">
+        <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <span className="section-label">Armada utama</span>
+            <h2 className="mt-5 text-4xl font-bold tracking-[-0.05em] md:text-5xl">Pilihan kendaraan yang siap menyesuaikan perjalanan Anda.</h2>
+          </div>
+          <Button asChild variant="secondary" className="rounded-full border border-border bg-background/80 px-5 py-2.5 font-semibold">
+            <Link href="/armada">
+              Jelajahi semua armada <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="surface-panel self-start overflow-hidden p-3 md:p-4">
+            <div className="overflow-hidden rounded-[24px] border border-border/80 bg-muted/40">
+              <div className="grid gap-0 md:grid-cols-[1.15fr_0.85fr]">
+                <div className="relative min-h-[340px] bg-[#171b22]">
+                  <Image src={heroCar.image} alt={heroCar.name} fill className="object-contain" sizes="(min-width: 1024px) 55vw, 100vw" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#0d1118]/70 via-[#0d1118]/10 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                    <div className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-sm">
+                      {heroCar.year}
+                    </div>
+                    <h3 className="text-3xl font-bold tracking-[-0.04em] text-white md:text-4xl">{heroCar.name}</h3>
+                    <p className="mt-2 max-w-md text-sm text-white/75">{heroCar.description}</p>
+                  </div>
                 </div>
-                <div className="grid md:grid-cols-2 gap-8">
-                    {featuredCars.map((car, index) => (
-                         <div key={car.slug} className="animate-fade-in-up" style={{ animationDelay: `${200 + index * 100}ms` }}>
-                            <FleetCard car={car} />
-                        </div>
-                    ))}
-                </div>
-                <div className="text-center mt-16 animate-fade-in-up" style={{ animationDelay: '400ms'}}>
-                  <Button asChild size="lg" className="rounded-full font-bold">
-                    <Link href="/armada">Lihat Semua Armada <ArrowRight className="ml-2 h-5 w-5" /></Link>
+
+                <div className="flex flex-col justify-between bg-background/95 p-6">
+                  <div>
+                    <span className="section-label">Best fit</span>
+                    <p className="mt-5 text-lg font-semibold leading-8 text-foreground">Untuk perjalanan keluarga, wisata, dan kebutuhan bisnis dengan fokus kenyamanan.</p>
+                  </div>
+                  <div className="mt-8 space-y-3 text-sm text-muted-foreground">
+                    <div className="flex items-center justify-between rounded-2xl bg-secondary px-4 py-3">
+                      <span>Kap. penumpang</span>
+                      <strong className="font-semibold text-foreground">{heroCar.capacity} orang</strong>
+                    </div>
+                    <div className="flex items-center justify-between rounded-2xl bg-secondary px-4 py-3">
+                      <span>Transmisi</span>
+                      <strong className="font-semibold text-foreground">{heroCar.transmission}</strong>
+                    </div>
+                    <div className="flex items-center justify-between rounded-2xl bg-secondary px-4 py-3">
+                      <span>BBM</span>
+                      <strong className="font-semibold text-foreground">{heroCar.fuel}</strong>
+                    </div>
+                  </div>
+                  <Button asChild className="mt-8 w-full rounded-full bg-primary text-primary-foreground font-semibold">
+                    <Link href={`/armada/${heroCar.slug}`}>Lihat detail</Link>
                   </Button>
                 </div>
+              </div>
             </div>
-        </section>
-    );
+          </div>
+
+          <div className="grid gap-5">
+            {supportingCars.map((car) => (
+              <FleetCard key={car.slug} car={car} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

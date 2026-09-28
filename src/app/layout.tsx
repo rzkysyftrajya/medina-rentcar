@@ -24,9 +24,9 @@ const inter = Inter({
 const siteConfig = {
   name: "Medina Rentcar",
   url: "https://www.medinarentcarmedan.com",
-  logo: "/logo.png",
+  logo: "/logo.webp",
   description:
-    "Sewa mobil Medan lepas kunci & sopir 24 jam. Armada lengkap: Innova, Alphard, Hiace. Harga terjangkau, layanan bandara Kualanamu & luar kota.",
+    "Sewa mobil Medan lepas kunci & sopir dengan armada lengkap untuk kebutuhan keluarga, bisnis, wisata, dan perjalanan antar kota.",
   address: {
     street:
       "Jl. Sempurna Gg. Mawar No.12 dusun II, sambirejo timur, Kec. Medan Tembung",
