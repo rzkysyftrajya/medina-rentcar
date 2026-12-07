@@ -1,8 +1,7 @@
-// src/app/layout.tsx
-
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import "./holiday-decor.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -14,7 +13,7 @@ import {
   ImageLightboxProvider,
 } from "@/components/image-lightbox";
 import { SeasonalDecor } from "@/components/seasonal-decor";
-import Script from "next/script"; // <-- Import the Script component
+import Script from "next/script";
 
 const inter = Inter({
   subsets: ["latin"],
