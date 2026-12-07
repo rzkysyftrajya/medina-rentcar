@@ -1,0 +1,46 @@
+/* Keep the garland visually attached to the sticky navbar. The header's previous
+   child SVG duplicated this single decorative strand and created a blank gap. */
+.holiday-navbar.sticky {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  overflow: visible;
+  padding-top: 42px;
+  background-color: #faf9f5;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(35, 111, 74, 0.055), transparent 68%);
+  box-shadow: 0 8px 24px rgba(24, 55, 39, 0.06);
+}
+.holiday-navbar .holiday-navbar-light-row {
+  display: none;
+}
+.holiday-navbar.sticky::before {
+  z-index: 2;
+  top: 0;
+  height: 42px;
+  background-size: 100% 42px;
+  filter: drop-shadow(0 2px 3px rgba(25, 73, 47, 0.13));
+}
+.holiday-navbar.sticky > .section-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 76px;
+}
+.holiday-navbar.sticky::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 3px;
+  background: linear-gradient(90deg, #a92c39 0%, #e8c66d 34%, #26714a 68%, #a92c39 100%);
+  content: "";
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .holiday-navbar.sticky { padding-top: 38px; }
+  .holiday-navbar.sticky::before {
+    height: 38px;
+    background-size: 100% 38px;
+  }
+  .holiday-navbar.sticky > .section-shell { min-height: 68px; }
+}

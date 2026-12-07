@@ -1,7 +1,10 @@
+// src/app/layout.tsx
+
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import "./holiday-decor.css";
+import "./navbar-holiday.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -12,7 +15,7 @@ import {
   ImageLightbox,
   ImageLightboxProvider,
 } from "@/components/image-lightbox";
-import Script from "next/script";
+import Script from "next/script"; // <-- Import the Script component
 
 const inter = Inter({
   subsets: ["latin"],
@@ -45,6 +48,7 @@ const siteConfig = {
   },
 };
 
+// SEO Metadata
 export const metadata: Metadata = {
   title: "Medina Rentcar - Rental Mobil Profesional Medan",
   description:
@@ -89,9 +93,13 @@ export const metadata: Metadata = {
       "Website resmi rental mobil profesional di Medan. Layanan sewa mobil lepas kunci dan dengan supir 24 jam.",
     images: [`${siteConfig.url}/logo.png`],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
+// Proper Viewport Export (moved from metadata)
 export const viewport = {
   width: "device-width",
   initialScale: 1,
@@ -128,6 +136,7 @@ export default function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning className={inter.variable}>
       <head>
+        {/* Structured Data JSON-LD */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -155,6 +164,7 @@ export default function RootLayout({
 
         <Analytics />
 
+        {/* Google Ads */}
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=AW-17462980673"
