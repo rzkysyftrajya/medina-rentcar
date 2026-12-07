@@ -1,4 +1,16 @@
-import { Gift, Sparkles } from "lucide-react";
+import { Gift, Snowflake, Sparkles } from "lucide-react";
+
+const snowfallFlakes = Array.from({ length: 18 }, (_, index) => index);
+
+export function HolidaySnowfall() {
+  return (
+    <div className="holiday-snowfall" aria-hidden="true">
+      {snowfallFlakes.map((flake) => (
+        <Snowflake key={flake} className="holiday-snowflake" strokeWidth={1.7} />
+      ))}
+    </div>
+  );
+}
 
 function ChristmasTree({ className = "" }: { className?: string }) {
   return (

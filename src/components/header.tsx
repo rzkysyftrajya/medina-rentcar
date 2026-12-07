@@ -61,25 +61,27 @@ function NavbarChristmasLights() {
         preserveAspectRatio="none"
       >
         <path
-          d="M0 5 C180 20 235 51 360 38 S545 10 720 31 S960 55 1080 30 S1290 12 1440 37"
+          d="M0 15 C70 15 85 24 155 32 S225 39 255 37 S325 26 355 29 S425 18 455 19 S525 24 555 21 S625 26 655 30 S725 39 755 37 S825 33 855 32 S925 23 955 23 S1025 16 1055 17 S1125 25 1155 26 S1225 35 1255 34 S1325 33 1355 30 S1415 28 1440 30"
           className="holiday-light-wire"
         />
-        {bulbs.map(({ x, y, color }, index) => (
-          <g
-            key={x}
-            className="holiday-light-bulb"
-            style={{ animationDelay: `${(index % 5) * 0.22}s` }}
-          >
-            <path
-              d={`M${x} ${Math.max(7, y - 11)} L${x} ${y - 3}`}
-              className="holiday-light-drop"
-            />
-            <rect x={x - 3} y={y - 5} width="6" height="4" rx="1.5" fill={color} />
-            <circle cx={x} cy={y + 1} r="5" fill={color} className="holiday-light-glow" />
-            <circle cx={x - 1.5} cy={y - 0.5} r="1.2" fill="#fff9dd" opacity=".9" />
-          </g>
-        ))}
       </svg>
+      {bulbs.map(({ x, y, color }, index) => (
+        <span
+          key={x}
+          className="holiday-navbar-ornament"
+          style={{
+            left: `${(x / 1440) * 100}%`,
+            top: `${y - 5}px`,
+            animationDelay: `${(index % 5) * 0.22}s`,
+          }}
+        >
+          <span className="holiday-navbar-drop" />
+          <span
+            className="holiday-navbar-bulb"
+            style={{ backgroundColor: color, color }}
+          />
+        </span>
+      ))}
     </div>
   );
 }

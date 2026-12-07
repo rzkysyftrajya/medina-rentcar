@@ -9,6 +9,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { BottomNav } from "@/components/bottom-nav";
+import { HolidaySnowfall } from "@/components/seasonal-decor";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/theme-provider";
 import {
@@ -153,6 +154,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ImageLightboxProvider>
+            <HolidaySnowfall />
             <Header />
             <main className="flex-1 pb-24 md:pb-0">{children}</main>
             <Footer />
