@@ -1,5 +1,4 @@
 "use client";
-import { HeroSection } from "@/app/hero-section";
 import { FeaturedFleet } from "@/components/featured-fleet";
 import { WhyUs } from "@/components/why-us";
 import { ServiceHighlights } from "@/components/service-highlights";
@@ -30,7 +29,6 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteSchema) }}
       />
-      <HeroSection />
       <WhyUs />
       <HomePathways />
       <FeaturedFleet />
