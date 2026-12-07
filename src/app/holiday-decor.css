@@ -1,69 +1,29 @@
 
-/* Seasonal hero and hanging festive lights */
-.holiday-greeting {
-  color: #fff8e9;
-  background: #092c22;
-  border-bottom: 1px solid rgba(214, 184, 102, 0.35);
+/* Hanging Christmas string lights in the navbar */
+.holiday-navbar-light-row {
+  position: relative;
+  z-index: 2;
+  height: 42px;
+  overflow: visible;
+  border-bottom: 1px solid rgba(219, 190, 113, 0.42);
+  background: linear-gradient(180deg, #123f30, #0d3327);
 }
-.holiday-greeting-glow {
+.holiday-navbar-lights-svg {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 76% 105%, rgba(31, 112, 71, 0.48), transparent 55%);
-}
-.holiday-hanging-lights {
-  position: absolute;
-  z-index: 3;
   top: 0;
   left: 0;
   width: 100%;
-  height: 58px;
+  height: 48px;
   overflow: visible;
   pointer-events: none;
 }
-.holiday-light-wire {
-  fill: none;
-  stroke: #17241d;
-  stroke-width: 2.2;
-  vector-effect: non-scaling-stroke;
-}
-.holiday-light-drop { fill: none; stroke: #28372d; stroke-width: 1.5; }
-.holiday-light-bulb { transform-box: fill-box; transform-origin: center; animation: holiday-bulb-glow 2.2s ease-in-out infinite alternate; }
-.holiday-light-glow { filter: drop-shadow(0 0 4px currentColor); }
-.holiday-home-hero {
-  color: white;
-  background: radial-gradient(ellipse at 85% 15%, rgba(226, 190, 101, 0.13), transparent 28%), linear-gradient(125deg, #123f30 0%, #174d39 55%, #102f26 100%);
-}
-.holiday-home-hero-inner { position: relative; }
-.holiday-home-hero-kicker, .holiday-home-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: .65rem;
-  border: 1px solid rgba(233, 198, 108, .46);
-  border-radius: 9999px;
-  background: rgba(5, 28, 20, .25);
-  padding: .6rem .9rem;
-  color: #f0d98e;
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .04em;
-}
-.holiday-home-kicker-light { width: .5rem; height: .5rem; border-radius: 50%; background: #e7c56e; box-shadow: 0 0 10px rgba(231, 197, 110, .8); }
-.holiday-home-hero-sprig { position: absolute; color: rgba(238, 210, 135, .5); pointer-events: none; }
-.holiday-home-hero-sprig-one { top: 18%; right: 9%; font-size: 2.2rem; }
-.holiday-home-hero-sprig-two { right: 19%; bottom: 17%; font-size: 1.7rem; }
-.holiday-home-hero-ground { height: 5px; background: linear-gradient(90deg, #9e2836, #e6c369 38%, #236f4a 72%, #9e2836); }
-@keyframes holiday-bulb-glow {
-  from { opacity: .68; filter: drop-shadow(0 0 2px rgba(255, 224, 142, .35)); }
-  to { opacity: 1; filter: drop-shadow(0 0 7px rgba(255, 224, 142, .85)); }
-}
+.holiday-navbar .holiday-light-wire { stroke: #1b261e; stroke-width: 2; }
+.holiday-navbar .holiday-light-drop { stroke: #29382e; stroke-width: 1.4; }
+.holiday-navbar .holiday-light-bulb { transform-box: fill-box; transform-origin: center; animation: holiday-bulb-glow 2.1s ease-in-out infinite alternate; }
+.holiday-navbar .holiday-light-glow { filter: drop-shadow(0 0 5px currentColor); }
 @media (max-width: 640px) {
-  .holiday-hanging-lights { height: 50px; }
-  .holiday-light-wire { stroke-width: 1.5; }
-  .holiday-light-glow { filter: none; }
-  .holiday-home-hero-sprig-one { right: 5%; top: 10%; }
-  .holiday-home-hero-sprig-two { right: 12%; bottom: 8%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .holiday-light-bulb { animation: none; }
+  .holiday-navbar-light-row { height: 36px; }
+  .holiday-navbar-lights-svg { height: 43px; }
+  .holiday-navbar .holiday-light-wire { stroke-width: 1.6; }
+  .holiday-navbar .holiday-light-glow { filter: drop-shadow(0 0 3px currentColor); }
 }

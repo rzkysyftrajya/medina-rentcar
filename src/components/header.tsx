@@ -30,8 +30,57 @@ export function TikTokIcon({ className }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="currentColor"
     >
-      <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-2.43.05-4.88-.36-7.02-1.88-1.82-1.26-3.03-3.32-3.31-5.45-.14-1.03-.13-2.09-.13-3.14H.02c.11 2.2.62 4.34 1.87 6.13 1.25 1.79 3.06 3.1 5.14 3.68 2.08.58 4.32.55 6.36.03 2.19-.55 4.09-1.89 5.39-3.79 1.02-1.51 1.63-3.2 1.74-4.96.12-1.9.06-3.81.03-5.71.02-2.52.01-5.04.02-7.56h4.03c-.23 1.4-.65 2.75-1.39 3.96-1.01 1.69-2.66 2.99-4.52 3.44v-4.03c.87-.27 1.69-.65 2.44-1.15.01-3.55.01-7.09.01-10.64z" />
+      <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 3.97-3.3 6.85-7.3 6.68-3.93-.17-6.92-3.42-6.67-7.35.24-3.79 3.52-6.65 7.3-6.38v4.17c-1.5-.22-2.84.74-3.11 2.23-.29 1.62.96 3.14 2.6 3.16 1.62.02 2.75-1.2 2.75-2.96V.02h.37Z" />
     </svg>
+  );
+}
+
+const bulbs = [
+  { x: 55, y: 33, color: "#f6d579" },
+  { x: 155, y: 43, color: "#e34d54" },
+  { x: 255, y: 47, color: "#f6d579" },
+  { x: 355, y: 40, color: "#64c783" },
+  { x: 455, y: 29, color: "#f6d579" },
+  { x: 555, y: 30, color: "#e34d54" },
+  { x: 655, y: 41, color: "#f6d579" },
+  { x: 755, y: 47, color: "#64c783" },
+  { x: 855, y: 43, color: "#f6d579" },
+  { x: 955, y: 33, color: "#e34d54" },
+  { x: 1055, y: 29, color: "#f6d579" },
+  { x: 1155, y: 36, color: "#64c783" },
+  { x: 1255, y: 45, color: "#f6d579" },
+  { x: 1355, y: 42, color: "#e34d54" },
+];
+
+function NavbarChristmasLights() {
+  return (
+    <div className="holiday-navbar-light-row" aria-hidden="true">
+      <svg
+        className="holiday-navbar-lights-svg"
+        viewBox="0 0 1440 64"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0 5 C180 20 235 51 360 38 S545 10 720 31 S960 55 1080 30 S1290 12 1440 37"
+          className="holiday-light-wire"
+        />
+        {bulbs.map(({ x, y, color }, index) => (
+          <g
+            key={x}
+            className="holiday-light-bulb"
+            style={{ animationDelay: `${(index % 5) * 0.22}s` }}
+          >
+            <path
+              d={`M${x} ${Math.max(7, y - 11)} L${x} ${y - 3}`}
+              className="holiday-light-drop"
+            />
+            <rect x={x - 3} y={y - 5} width="6" height="4" rx="1.5" fill={color} />
+            <circle cx={x} cy={y + 1} r="5" fill={color} className="holiday-light-glow" />
+            <circle cx={x - 1.5} cy={y - 0.5} r="1.2" fill="#fff9dd" opacity=".9" />
+          </g>
+        ))}
+      </svg>
+    </div>
   );
 }
 
@@ -65,7 +114,8 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
+      <header className="holiday-navbar sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur-xl">
+        <NavbarChristmasLights />
         <div className="section-shell flex h-20 items-center justify-between gap-6">
           <Link href="/" className="flex items-center gap-3">
             <Image src="/logo.webp" alt="Medina Rentcar Logo" width={180} height={42} className="h-10 w-auto" priority />

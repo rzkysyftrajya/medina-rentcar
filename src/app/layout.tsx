@@ -12,7 +12,6 @@ import {
   ImageLightbox,
   ImageLightboxProvider,
 } from "@/components/image-lightbox";
-import { SeasonalDecor } from "@/components/seasonal-decor";
 import Script from "next/script";
 
 const inter = Inter({
@@ -145,7 +144,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ImageLightboxProvider>
-            <SeasonalDecor />
             <Header />
             <main className="flex-1 pb-24 md:pb-0">{children}</main>
             <Footer />
