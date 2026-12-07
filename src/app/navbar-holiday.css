@@ -1,46 +1,58 @@
-/* Keep the garland visually attached to the sticky navbar. The header's previous
-   child SVG duplicated this single decorative strand and created a blank gap. */
-.holiday-navbar.sticky {
+/* Make the holiday garland part of the navbar surface instead of a separate strip.
+   The cable droops between its anchor points and each bulb hangs from that cable. */
+header.holiday-navbar.sticky {
   position: sticky;
   top: 0;
   isolation: isolate;
   overflow: visible;
-  padding-top: 42px;
-  background-color: #faf9f5;
-  background-image: radial-gradient(ellipse at 50% 0%, rgba(35, 111, 74, 0.055), transparent 68%);
-  box-shadow: 0 8px 24px rgba(24, 55, 39, 0.06);
+  padding-top: 28px;
+  background: #faf9f5;
+  box-shadow: 0 8px 24px rgba(24, 55, 39, 0.07);
 }
-.holiday-navbar .holiday-navbar-light-row {
+
+/* The inline prototype strand is hidden; this continuous garland is drawn on the
+   header itself so there is no separate colored bar or gap above the navigation. */
+header.holiday-navbar .holiday-navbar-light-row {
   display: none;
 }
-.holiday-navbar.sticky::before {
+
+header.holiday-navbar.sticky::before {
+  position: absolute;
   z-index: 2;
   top: 0;
-  height: 42px;
-  background-size: 100% 42px;
-  filter: drop-shadow(0 2px 3px rgba(25, 73, 47, 0.13));
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: 58px;
+  content: "";
+  pointer-events: none;
+  background: no-repeat center top / 100% 58px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath d='M0 7 C120 7 125 28 240 29 S365 29 480 19 S605 10 720 17 S840 29 960 29 S1085 29 1200 12 S1330 13 1440 27' fill='none' stroke='%23134d31' stroke-width='4' stroke-linecap='round'/%3E%3Cg fill='%231a6941' stroke='%23b5d8bb' stroke-width='1'%3E%3Cpath d='M55 8l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M275 29l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M495 18l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M715 16l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M935 28l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M1155 17l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M1375 17l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3C/g%3E%3Cg fill='none' stroke='%232b382e' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M120 18v15M230 29v15M340 26v15M450 21v15M560 13v15M670 14v15M780 22v15M890 29v15M1000 27v15M1110 19v15M1220 14v15M1330 21v15'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='120' cy='35' r='5' fill='%23f6d579'/%3E%3Ccircle cx='230' cy='46' r='5' fill='%23e34d54'/%3E%3Ccircle cx='340' cy='43' r='5' fill='%2364c783'/%3E%3Ccircle cx='450' cy='38' r='5' fill='%23f6d579'/%3E%3Ccircle cx='560' cy='30' r='5' fill='%23e34d54'/%3E%3Ccircle cx='670' cy='31' r='5' fill='%23f6d579'/%3E%3Ccircle cx='780' cy='39' r='5' fill='%2364c783'/%3E%3Ccircle cx='890' cy='46' r='5' fill='%23f6d579'/%3E%3Ccircle cx='1000' cy='43' r='5' fill='%23e34d54'/%3E%3Ccircle cx='1110' cy='35' r='5' fill='%2364c783'/%3E%3Ccircle cx='1220' cy='30' r='5' fill='%23f6d579'/%3E%3Ccircle cx='1330' cy='37' r='5' fill='%23e34d54'/%3E%3C/g%3E%3Cg fill='%23fff7df'%3E%3Ccircle cx='118.5' cy='33.5' r='1.4'/%3E%3Ccircle cx='228.5' cy='44.5' r='1.4'/%3E%3Ccircle cx='338.5' cy='41.5' r='1.4'/%3E%3Ccircle cx='448.5' cy='36.5' r='1.4'/%3E%3Ccircle cx='558.5' cy='28.5' r='1.4'/%3E%3Ccircle cx='668.5' cy='29.5' r='1.4'/%3E%3Ccircle cx='778.5' cy='37.5' r='1.4'/%3E%3Ccircle cx='888.5' cy='44.5' r='1.4'/%3E%3Ccircle cx='998.5' cy='41.5' r='1.4'/%3E%3Ccircle cx='1108.5' cy='33.5' r='1.4'/%3E%3Ccircle cx='1218.5' cy='28.5' r='1.4'/%3E%3Ccircle cx='1328.5' cy='35.5' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  filter: drop-shadow(0 2px 3px rgba(25, 73, 47, 0.2));
 }
-.holiday-navbar.sticky > .section-shell {
+
+header.holiday-navbar.sticky > .section-shell {
   position: relative;
   z-index: 1;
   min-height: 76px;
 }
-.holiday-navbar.sticky::after {
+
+header.holiday-navbar.sticky::after {
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
   z-index: 2;
   height: 3px;
-  background: linear-gradient(90deg, #a92c39 0%, #e8c66d 34%, #26714a 68%, #a92c39 100%);
   content: "";
   pointer-events: none;
+  background: linear-gradient(90deg, #a92c39 0%, #e8c66d 34%, #26714a 68%, #a92c39 100%);
 }
+
 @media (max-width: 640px) {
-  .holiday-navbar.sticky { padding-top: 38px; }
-  .holiday-navbar.sticky::before {
-    height: 38px;
-    background-size: 100% 38px;
+  header.holiday-navbar.sticky { padding-top: 24px; }
+  header.holiday-navbar.sticky::before {
+    height: 50px;
+    background-size: 100% 50px;
   }
-  .holiday-navbar.sticky > .section-shell { min-height: 68px; }
+  header.holiday-navbar.sticky > .section-shell { min-height: 68px; }
 }
