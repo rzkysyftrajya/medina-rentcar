@@ -1,174 +1,89 @@
 "use client";
+
+import { useImageLightbox } from "@/components/image-lightbox";
 import { Button } from "@/components/ui/button";
+import { WhatsAppModal } from "@/components/whatsapp-modal";
+import { ArrowRight, Gift, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { GradientText } from "@/components/ui/gradient-text";
-import { useImageLightbox } from "@/components/image-lightbox";
 import { useState } from "react";
-import { WhatsAppModal } from "@/components/whatsapp-modal";
+
+const heroImage = "/armada/Alphard.webp";
 
 export function HeroSection() {
   const { openLightbox } = useImageLightbox();
   const [isWhatsAppModalOpen, setIsWhatsAppModalOpen] = useState(false);
   const whatsappMessage =
-    "Halo Medina Rentcar, saya tertarik untuk menyewa mobil.";
-  const heroImage = "/hero-section.webp";
-  const titleBgImage = "/tittle-bg.webp";
+    "Halo Medina Rentcar, saya tertarik untuk menyewa mobil saat liburan Natal dan Tahun Baru.";
 
   return (
-    <section className="bg-background overflow-hidden">
-      {/* Mobile Layout */}
-      <div className="md:hidden">
-        <div className="relative text-center bg-card">
-          <div className="absolute inset-0">
-            <Image
-              src={titleBgImage}
-              alt="rental mobil medan"
-              layout="fill"
-              objectFit="cover"
-              priority
-              data-ai-hint="scenic mountain road"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-          </div>
-          <div className="relative py-24 px-6">
-            <GradientText
-              className="text-4xl font-bold tracking-tight"
-              style={{ textShadow: "2px 2px 8px rgba(0,0,0,0.7)" }}
-              colors={[
-                "hsl(var(--foreground))",
-                "hsl(var(--primary))",
-                "hsl(var(--foreground))",
-              ]}
-              animationSpeed={5}
-            >
-              MEDINA RENTCAR <span className="text-primary">MEDAN</span>
-            </GradientText>
-            <p
-              className="mt-4 text-lg text-white/90"
-              style={{ textShadow: "1px 1px 4px rgba(0,0,0,0.8)" }}
-            >
-              GROUP PT VICKY RENTAL NUSANTARA
-            </p>
-          </div>
-        </div>
-        <div className="container mx-auto px-6 py-8">
-          <p className="mt-6 text-muted-foreground">
-            Perjalanan Anda di Medan layak mendapatkan yang terbaik. Kami tidak
-            hanya menyewakan mobil, kami memberikan jaminan kenyamanan,
-            kemewahan, dan keandalan.
+    <section className="holiday-hero relative overflow-hidden">
+      <div className="holiday-hero-glow" aria-hidden="true" />
+      <div className="section-shell relative grid min-h-[680px] items-center gap-10 py-14 md:py-20 lg:grid-cols-[1fr_0.95fr]">
+        <div className="relative z-10 max-w-2xl animate-fade-in-right">
+          <span className="holiday-eyebrow">
+            <Sparkles className="h-4 w-4" /> Musim liburan di Medan
+          </span>
+          <p className="mt-6 text-sm font-semibold uppercase tracking-[0.24em] text-amber-200">
+            Medina Rentcar · Natal & Tahun Baru
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4">
+          <h1 className="mt-4 text-4xl font-black leading-[1.05] tracking-[-0.055em] text-white sm:text-5xl md:text-6xl lg:text-7xl">
+            Rayakan liburan, biar perjalanan kami yang urus.
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-7 text-white/75 md:text-lg">
+            Nikmati perjalanan Natal dan Tahun Baru dengan pilihan armada nyaman
+            untuk keluarga, rombongan, wisata, maupun perjalanan antar kota.
+            Hubungi kami untuk menanyakan ketersediaan dan harga terbaru.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button
-              size="lg"
-              className="rounded-full font-bold"
+              type="button"
               onClick={() => setIsWhatsAppModalOpen(true)}
+              className="rounded-full bg-amber-400 px-6 py-6 text-base font-bold text-emerald-950 shadow-lg shadow-amber-950/30 hover:bg-amber-300"
             >
-              Booking via WA
+              <Gift className="mr-2 h-5 w-5" /> Tanya ketersediaan
             </Button>
             <Button
               asChild
-              size="lg"
-              variant="outline"
-              className="rounded-full font-bold"
+              variant="secondary"
+              className="rounded-full border border-white/20 bg-white/10 px-6 py-6 text-base font-semibold text-white hover:bg-white/15"
             >
               <Link href="/armada">
-                Lihat Armada <ArrowRight className="ml-2 h-5 w-5" />
+                Lihat Armada <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
           </div>
-          <div
-            className="cursor-pointer mt-8"
-            onClick={() => openLightbox(heroImage)}
-          >
-            <Image
-              src={heroImage}
-              data-ai-hint="modern car fleet"
-              alt="Armada medina rentcar"
-              width={1200}
-              height={600}
-              priority
-              className="rounded-2xl mx-auto shadow-2xl"
-            />
+
+          <div className="mt-8 flex flex-wrap gap-3 text-sm text-white/75">
+            <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2">Medan & Kualanamu</span>
+            <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2">Lepas kunci & dengan sopir</span>
+            <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2">Harga dikonfirmasi via WhatsApp</span>
           </div>
         </div>
-      </div>
 
-      {/* Desktop Layout */}
-      <div className="hidden md:block py-20 md:py-24">
-        <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-12 md:gap-8 items-center">
-            {}
+        <div className="relative z-10 animate-fade-in-left">
+          <div className="holiday-photo-frame">
             <div
-              className="animate-fade-in-right text-center md:text-left"
-              style={{ animationDelay: "200ms" }}
+              className="relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-[24px] bg-emerald-950/70"
+              onClick={() => openLightbox(heroImage)}
             >
-              <GradientText
-                className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground"
-                colors={[
-                  "hsl(var(--foreground))",
-                  "hsl(var(--primary))",
-                  "hsl(var(--foreground))",
-                ]}
-                animationSpeed={5}
-              >
-                MEDINA RENTCAR <span className="text-primary">MEDAN</span>
-              </GradientText>
-
-              <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-lg mx-auto md:mx-0">
-                GROUP PT VICKY RENTAL NUSANTARA
-              </p>
-              <p className="mt-6 text-muted-foreground max-w-lg mx-auto md:mx-0">
-                Perjalanan Anda di Medan layak mendapatkan yang terbaik. Kami
-                tidak hanya menyewakan mobil, kami memberikan jaminan
-                kenyamanan, kemewahan, dan keandalan. Armada premium dan
-                pelayanan personal kami siap mengubah setiap momen perjalanan
-                Anda menjadi kenangan tak terlupakan. Jangan puas dengan yang
-                biasa.
-              </p>
-              <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                <Button
-                  size="lg"
-                  className="rounded-full font-bold"
-                  onClick={() => setIsWhatsAppModalOpen(true)}
-                >
-                  Booking via WA
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="rounded-full font-bold"
-                >
-                  <Link href="/armada">
-                    Lihat Armada <ArrowRight className="ml-2 h-5 w-5" />
-                  </Link>
-                </Button>
-              </div>
+              <Image
+                src={heroImage}
+                alt="Toyota Alphard dari armada Medina Rentcar"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 48vw"
+                className="object-cover transition-transform duration-700 hover:scale-105"
+              />
             </div>
-
-            {}
-            <div
-              className="animate-fade-in-left"
-              style={{ animationDelay: "400ms" }}
-            >
-              <div
-                className="cursor-pointer"
-                onClick={() => openLightbox(heroImage)}
-              >
-                <Image
-                  src={heroImage}
-                  data-ai-hint="modern car fleet"
-                  alt="Armada Medina Rentcar"
-                  width={1200}
-                  height={600}
-                  priority
-                  className="rounded-2xl mx-auto shadow-2xl transition-transform duration-300 hover:scale-105"
-                />
-              </div>
+            <div className="holiday-photo-caption">
+              <span className="text-sm font-semibold text-white">Teman perjalanan musim liburan</span>
+              <span className="text-xs text-white/65">Tanyakan armada dan tarif terkini</span>
             </div>
           </div>
+          <span className="holiday-hero-sparkle holiday-hero-sparkle-one" aria-hidden="true">✦</span>
+          <span className="holiday-hero-sparkle holiday-hero-sparkle-two" aria-hidden="true">✧</span>
         </div>
       </div>
 
