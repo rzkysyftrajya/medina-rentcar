@@ -1,29 +1,100 @@
 
-/* Hanging Christmas string lights in the navbar */
-.holiday-navbar-light-row {
-  position: relative;
-  z-index: 2;
-  height: 42px;
-  overflow: visible;
-  border-bottom: 1px solid rgba(219, 190, 113, 0.42);
-  background: linear-gradient(180deg, #123f30, #0d3327);
+/* Seasonal hero and hanging festive lights */
+.holiday-greeting {
+  color: #fff8e9;
+  background: #092c22;
+  border-bottom: 1px solid rgba(214, 184, 102, 0.35);
 }
-.holiday-navbar-lights-svg {
+.holiday-greeting-glow {
   position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 76% 105%, rgba(31, 112, 71, 0.48), transparent 55%);
+}
+.holiday-hanging-lights {
+  position: absolute;
+  z-index: 3;
   top: 0;
   left: 0;
   width: 100%;
-  height: 48px;
+  height: 58px;
   overflow: visible;
   pointer-events: none;
 }
-.holiday-navbar .holiday-light-wire { stroke: #1b261e; stroke-width: 2; }
-.holiday-navbar .holiday-light-drop { stroke: #29382e; stroke-width: 1.4; }
-.holiday-navbar .holiday-light-bulb { transform-box: fill-box; transform-origin: center; animation: holiday-bulb-glow 2.1s ease-in-out infinite alternate; }
-.holiday-navbar .holiday-light-glow { filter: drop-shadow(0 0 5px currentColor); }
+.holiday-light-wire {
+  fill: none;
+  stroke: #17241d;
+  stroke-width: 2.2;
+  vector-effect: non-scaling-stroke;
+}
+.holiday-light-drop { fill: none; stroke: #28372d; stroke-width: 1.5; }
+.holiday-light-bulb { transform-box: fill-box; transform-origin: center; animation: holiday-bulb-glow 2.2s ease-in-out infinite alternate; }
+.holiday-light-glow { filter: drop-shadow(0 0 4px currentColor); }
+.holiday-home-hero {
+  color: white;
+  background: radial-gradient(ellipse at 85% 15%, rgba(226, 190, 101, 0.13), transparent 28%), linear-gradient(125deg, #123f30 0%, #174d39 55%, #102f26 100%);
+}
+.holiday-home-hero-inner { position: relative; }
+.holiday-home-hero-kicker, .holiday-home-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  border: 1px solid rgba(233, 198, 108, .46);
+  border-radius: 9999px;
+  background: rgba(5, 28, 20, .25);
+  padding: .6rem .9rem;
+  color: #f0d98e;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.holiday-home-kicker-light { width: .5rem; height: .5rem; border-radius: 50%; background: #e7c56e; box-shadow: 0 0 10px rgba(231, 197, 110, .8); }
+.holiday-home-hero-sprig { position: absolute; color: rgba(238, 210, 135, .5); pointer-events: none; }
+.holiday-home-hero-sprig-one { top: 18%; right: 9%; font-size: 2.2rem; }
+.holiday-home-hero-sprig-two { right: 19%; bottom: 17%; font-size: 1.7rem; }
+.holiday-home-hero-ground { height: 5px; background: linear-gradient(90deg, #9e2836, #e6c369 38%, #236f4a 72%, #9e2836); }
+@keyframes holiday-bulb-glow {
+  from { opacity: .68; filter: drop-shadow(0 0 2px rgba(255, 224, 142, .35)); }
+  to { opacity: 1; filter: drop-shadow(0 0 7px rgba(255, 224, 142, .85)); }
+}
 @media (max-width: 640px) {
-  .holiday-navbar-light-row { height: 36px; }
-  .holiday-navbar-lights-svg { height: 43px; }
-  .holiday-navbar .holiday-light-wire { stroke-width: 1.6; }
-  .holiday-navbar .holiday-light-glow { filter: drop-shadow(0 0 3px currentColor); }
+  .holiday-hanging-lights { height: 50px; }
+  .holiday-light-wire { stroke-width: 1.5; }
+  .holiday-light-glow { filter: none; }
+  .holiday-home-hero-sprig-one { right: 5%; top: 10%; }
+  .holiday-home-hero-sprig-two { right: 12%; bottom: 8%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-light-bulb { animation: none; }
+}
+
+/* The garland is part of the sticky navbar: a slim wire, miniature firs and bulbs.
+   The reserved top inset keeps the hanging ornaments clear of every nav label. */
+header.sticky {
+  isolation: isolate;
+  overflow: visible;
+  padding-top: 20px;
+  background-color: #faf9f5;
+}
+header.sticky::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 36' preserveAspectRatio='none'%3E%3Cpath d='M0 9 C150 8 175 29 300 25 S470 4 600 12 S780 30 900 22 S1080 4 1200 12 S1350 28 1440 19' fill='none' stroke='%23134d31' stroke-width='4'/%3E%3Cg fill='%231a6941' stroke='%23b5d8bb' stroke-width='0.8'%3E%3Cpath d='M55 8l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M195 18l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M335 15l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M475 6l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M615 11l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M755 24l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M895 22l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M1035 7l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M1175 10l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3Cpath d='M1315 21l-7 9h4l-6 7h6l-5 6h16l-5-6h6l-6-7h4l-7-9z'/%3E%3C/g%3E%3Cg stroke='%232b382e' stroke-width='1.5'%3E%3Cpath d='M120 16v8M265 22v8M405 14v8M545 11v9M685 19v8M825 25v7M965 17v8M1105 10v9M1245 15v8M1385 22v8'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='120' cy='27' r='4' fill='%23f6d579'/%3E%3Ccircle cx='265' cy='31' r='4' fill='%23e34d54'/%3E%3Ccircle cx='405' cy='25' r='4' fill='%2364c783'/%3E%3Ccircle cx='545' cy='22' r='4' fill='%23f6d579'/%3E%3Ccircle cx='685' cy='30' r='4' fill='%23e34d54'/%3E%3Ccircle cx='825' cy='34' r='4' fill='%23f6d579'/%3E%3Ccircle cx='965' cy='28' r='4' fill='%2364c783'/%3E%3Ccircle cx='1105' cy='23' r='4' fill='%23e34d54'/%3E%3Ccircle cx='1245' cy='27' r='4' fill='%23f6d579'/%3E%3Ccircle cx='1385' cy='34' r='4' fill='%2364c783'/%3E%3C/g%3E%3C/svg%3E");
+}
+header.sticky > .section-shell {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 640px) {
+  header.sticky { padding-top: 18px; }
+  header.sticky::before { height: 33px; background-size: 100% 33px; }
 }
